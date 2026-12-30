@@ -1,0 +1,43 @@
+CHIP PULSAR 2.0.0 (Windows de 64 bits)
+Un sintetizador que suena como las consolas portátiles viejas: dos voces de pulso y una de ruido.
+Es la nueva versión de Pixel Pulsar, hecha de cero. Los proyectos que usaban Pixel Pulsar la abren en su lugar con
+un sonido parecido, no igual.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Pixel Pulsar.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un INSTRUMENTO y aparece como Chip Pulsar.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+LAS TRES VOCES
+Elige Pulse 1, Pulse 2 o Noise. Las perillas cambian a esa voz y On la prende o la apaga. Cada tecla toca todas
+las que estén prendidas.
+
+PERILLAS
+- Width: qué tan delgado o relleno suena el pulso. En Noise se llama Metal: lo vuelve metálico.
+- Attack: qué tanto tarda en entrar.
+- Release: qué tanto tarda en irse. El ruido es un golpe y se va solo; con Release al tope (hold) se queda.
+- Sweep: el tono se cae o se sube solo. Con esto salen láseres, brincos y bombos.
+- Tune (Coarse en Noise): el tono, de semitono en semitono. Fine lo desafina poquito.
+- Glide: resbala de una nota a la otra.
+- Output: volumen de esa voz.
+Doble clic en una perilla la regresa a su valor inicial.
+
+LA PANTALLA
+Cada nota es un bloque que cae, se apila y se desmorona. Cada voz cae distinto.
+
+PRESETS Y DADO
+48 presets. El dado inventa un sonido y la flecha de al lado regresa el anterior. Los tuyos se guardan en
+Documentos\Chip Pulsar\Presets. Los que guardaste en Pixel Pulsar siguen en su carpeta, pero este no los abre.
+
+CONTROLADOR
+Los CC 21 a 28 mueven las 8 perillas de la voz que estás viendo. Clic derecho en una perilla > MIDI Learn para
+amarrarla a otra, o MIDI > "Conectar mis 8 perillas". La rueda de modulación da vibrato, y sirven el pitch bend y
+el pedal.
+
+LA VENTANA
+El botón del medio círculo cambia a modo oscuro. Se agranda desde la esquina.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL). No trae samples.

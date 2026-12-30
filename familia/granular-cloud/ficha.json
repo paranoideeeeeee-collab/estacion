@@ -1,0 +1,26 @@
+{
+ "orden": 10,
+ "id": "granular-cloud",
+ "nombre": "Granular Cloud",
+ "titulo": "Granular Cloud",
+ "funcion": "Sampler granular",
+ "categoria": "Instrumentos",
+ "tamano": "grande",
+ "frase": "Vuelve nube cualquier sonido",
+ "version": "2.2.0",
+ "nuevo": "Más chico, más simple y a juego con los demás",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 548,
+  "alto": 520,
+  "x": 28,
+  "y": 86,
+  "w": 492,
+  "h": 229,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

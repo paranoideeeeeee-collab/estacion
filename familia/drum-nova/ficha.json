@@ -1,0 +1,26 @@
+{
+ "orden": 30,
+ "id": "drum-nova",
+ "nombre": "Drum Nova",
+ "titulo": "Drum Nova",
+ "funcion": "Batería y secuencias",
+ "categoria": "Instrumentos",
+ "tamano": "grande",
+ "frase": "Caja de ritmos con secuenciador",
+ "version": "2.0.0",
+ "nuevo": "Panel nuevo con el secuenciador a la derecha",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 30,
+  "y": 121,
+  "w": 287,
+  "h": 91,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

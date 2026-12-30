@@ -1,0 +1,33 @@
+BIT DUST 1.1.0 (Windows de 64 bits)
+Un bitcrusher de una sola perilla.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Bit Dust.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: va en cualquier pista.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+LA PERILLA
+Empieza a la derecha, donde el sonido pasa intacto. Hacia la izquierda pierde calidad. Con Shift se mueve fino,
+con la rueda del ratón también gira, y doble clic la regresa al original.
+
+LOS DOS MODOS
+- Cut: quita frecuencias de lo agudo para abajo, como si metieras el sonido bajo el agua.
+- Crush: le baja los bits y la frecuencia de muestreo a la vez, como un sampler viejo.
+
+LA VENTANA
+Abre chiquita y se agranda desde la esquina; recuerda el tamaño. El botón del medio círculo cambia a modo oscuro.
+
+LA PANTALLA
+Se mueve con lo que suena. Dale clic para cambiar entre Velo, Órbitas y Ocaso; se guarda la última que pusiste.
+
+PARA MEZCLARLO CON EL ORIGINAL
+Usa el wet de tu DAW. En REAPER es la perilita de arriba a la derecha en la ventana de efectos.
+
+CONTROLADOR
+Ya viene conectado al CC 21. Clic derecho en la perilla > MIDI Learn para usar otra.
+En REAPER, manda el MIDI de tu controlador a la pista donde está el efecto.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

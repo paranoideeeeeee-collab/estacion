@@ -1,0 +1,26 @@
+{
+ "orden": 130,
+ "id": "motion-meridian",
+ "nombre": "Motion Meridian",
+ "titulo": "LFO Meridian",
+ "funcion": "Movimiento",
+ "categoria": "Movimiento y espacio",
+ "tamano": "grande",
+ "frase": "LFO libre o a tempo, con presets",
+ "version": "2.0.0",
+ "nuevo": "Ahora se llama LFO Meridian y es más simple",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 108,
+  "w": 289,
+  "h": 141,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

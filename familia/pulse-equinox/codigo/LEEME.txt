@@ -1,0 +1,46 @@
+PULSE EQUINOX 1.0.0 (Windows de 64 bits)
+Ritmo para lo que sea: simula el sidechain sin conectar nada, o corta el sonido en pedacitos. A tempo o libre.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Pulse Equinox.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo después de tu sinte, tus acordes o lo que quieras mover.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+LOS DOS MODOS
+- Pump: cada cuadrito prendido es un golpe. Ahí el sonido se agacha y vuelve a subir, como con un sidechain.
+- Chop: cada cuadrito prendido es donde sí suena. Los demás quedan en silencio.
+Los 16 cuadritos se prenden y se apagan con clic; si arrastras, pintas varios. El del borde es por donde va.
+
+FREE O TEMPO
+En Tempo va pegado a tu proyecto. En Free va a la velocidad que tú le pongas, en pasos por segundo.
+
+PERILLAS
+- Depth: qué tanto baja o corta.
+- Rate: cuánto dura cada cuadrito, de 1/2 a 1/32, con tresillos.
+- Length: cuánto tarda en volver (Pump) o cuánto dura cada pedacito (Chop). Desde 100 % los seguidos se ligan.
+- Curve: de seco a suavecito.
+- Swing: atrasa los cuadritos pares.
+- Filter: además de bajar, tapa el sonido, como si se metiera bajo el agua. Con Depth abajo y Filter arriba casi no
+  se corta, nada más respira.
+- Mix: cuánto del original.
+Doble clic en una perilla la regresa a su valor inicial.
+
+PRESETS Y DADO
+42 ritmos. El dado inventa uno y la flecha de al lado regresa el anterior. Los tuyos se guardan en
+Documentos\Pulse Equinox\Presets.
+
+CONTROLADOR
+Clic derecho en una perilla > MIDI Learn, y mueve la tuya. En REAPER funciona en cualquier pista. Si la pista recibe
+MIDI, los CC 21 a 27 mueven Depth, Rate, Length, Curve, Swing, Filter y Mix sin hacer nada.
+Si no lo detecta: en REAPER, Preferences > MIDI Inputs, clic derecho en tu controlador y prende Enable input.
+
+RETRASO
+No tiene.
+
+LA VENTANA
+El botón del medio círculo cambia a modo oscuro. Se agranda desde la esquina.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

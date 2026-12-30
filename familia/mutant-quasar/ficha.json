@@ -1,0 +1,26 @@
+{
+ "orden": 90,
+ "id": "mutant-quasar",
+ "nombre": "Mutant Quasar",
+ "titulo": "Destroy Quasar",
+ "funcion": "Deforma el sonido",
+ "categoria": "Transformar",
+ "tamano": "grande",
+ "frase": "Vuelve cualquier sonido algo raro sin que deje de ser él",
+ "version": "1.1.0",
+ "nuevo": "Ahora se llama Destroy Quasar",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 570,
+  "alto": 520,
+  "x": 34,
+  "y": 75,
+  "w": 283,
+  "h": 260,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

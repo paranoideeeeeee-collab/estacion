@@ -1,0 +1,24 @@
+COMP ZENITH 2.0.0 (Windows de 64 bits)
+Un compresor estilo OTT: aplasta lo fuerte y sube lo bajito al mismo tiempo, en tres zonas (graves, medios y agudos). Todo suena más lleno, más cerca y con más brillo. Sin latencia. Antes se llamaba Pressure Zenith: tus proyectos lo siguen encontrando.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Pressure Zenith.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO y aparece como Comp Zenith.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+CONTROLES
+- Depth: cuánto aprieta. En 100 % es el sonido aplastado completo; entre 30 y 60 % es más discreto; en 0 no toca nada.
+- Time: qué tan rápido reacciona. Abajo de 100 % es más nervioso y ruge; arriba es más suave.
+- Up/Down: a la izquierda solo sube lo bajito, a la derecha solo aplasta lo fuerte, en medio hace las dos cosas.
+- Dirt: ensucia el sonido solo mientras aprieta.
+- In y Out: volumen de entrada y de salida. Con más In, más aplasta.
+- Low, Mid, High: sube o baja cada zona después de comprimir.
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro. La ventana se agranda desde la esquina.
+
+CONTROLADOR
+Los CC 21 a 29 mueven Depth, Time, Up/Down, Dirt, In, Low, Mid, High y Out. Clic derecho en una perilla > MIDI Learn para usar otro.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

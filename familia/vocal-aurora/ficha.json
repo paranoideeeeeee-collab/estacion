@@ -1,0 +1,26 @@
+{
+ "orden": 60,
+ "id": "vocal-aurora",
+ "nombre": "Vocal Aurora",
+ "titulo": "Vocal Aurora",
+ "funcion": "Voz a las notas",
+ "categoria": "Voz",
+ "tamano": "grande",
+ "frase": "Armoniza tu voz con tus notas",
+ "version": "2.0.0",
+ "nuevo": "Panel nuevo: menos cosas y la pantalla más grande",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 70,
+  "w": 289,
+  "h": 161,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

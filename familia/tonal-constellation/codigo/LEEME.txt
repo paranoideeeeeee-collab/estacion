@@ -1,0 +1,56 @@
+TUNE CONSTELLATION 1.2.0 (Windows de 64 bits)
+Afina voces. Auto lo hace solo, Manual te deja corregir nota por nota.
+Antes se llamaba Tonal Constellation: tus proyectos lo siguen encontrando.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Tonal Constellation.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo primero en la pista de voz.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+Trabaja con una voz a la vez. Con acordes, coros juntos o una mezcla no va a sonar bien.
+
+AUTO Y MANUAL
+Cada pestaña tiene su interruptor y funcionan por separado. Con los dos prendidos,
+primero actúan tus correcciones y después Auto.
+
+AUTO
+- Escala: elige la nota de tu rola, o "Detectar" para que la busque en tu voz.
+  Es lo más importante: con la escala equivocada va a caer en notas equivocadas.
+- Las teclas prenden y apagan notas sueltas. "Notas MIDI": solo valen las que toques.
+- Velocidad: 0 es duro, el efecto clásico. Entre 25 y 60 ms suena natural.
+- Humano: suelta un poco las notas largas para que no queden planas.
+- Vibrato: 100 % es el tuyo, 0 % lo calma, más de 100 % lo exagera.
+- Tolerancia: lo que ya está así de cerca de la nota no se toca.
+- Formante: boca más chica o más grande. Mezcla: tu voz original contra la afinada.
+- Voz grave, media o aguda: elige la más parecida a la tuya.
+- Más calidad: oye antes de decidir. Retraso de medio segundo que tu DAW compensa solo.
+- En vivo: unos 40 ms, para probar mientras cantas.
+
+MANUAL
+En REAPER las notas aparecen solas. En otro DAW, dale play una vez a la voz.
+- Mover: arrastra la nota y la vas oyendo. Aprieta Shift mientras la arrastras para fracciones.
+  Doble clic la afina. Arrastra en lo vacío para elegir varias.
+- Dibujar: traza el tono a mano. Cortar y Unir: parten o juntan notas.
+- Escala, Semitono o Libre: a qué se pega al moverla. Las marcas punteadas son los lugares de tu escala.
+- El triangulito arriba de una nota avisa que está desafinada.
+- Clic derecho en una nota: protegerla de Auto o dejarla como la cantaste.
+- Centro: qué tanto llega a su nota. Deriva: endereza lo que se va de lado.
+  Vibrato, Transición, Formante y Volumen son de cada nota.
+- Afinar todas: con los dos deslizadores de abajo decides qué tanto.
+- Original: compara con tu voz sin tocar.
+- El botón de los cuadritos cambia a la vista fina.
+- Rueda: sube y baja. Con Ctrl acerca. Shift mueve a los lados.
+Lo que no corriges sale idéntico a como lo cantaste. No mueve el tiempo de las notas.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+Clic derecho en una perilla > MIDI Learn.
+
+PRESETS
+12 en Naturales, Pop y EDM, y Efecto. Los tuyos se guardan en Documentos\Tonal Constellation\Presets.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

@@ -1,0 +1,54 @@
+SLICE DRIFT 1.1.0 (Windows de 64 bits)
+Corta una voz o un instrumento y tócalo en el teclado.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Slice Drift.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un INSTRUMENTO: manda a su pista el MIDI de tu controlador.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+METER UN AUDIO
+- Arrástralo a la ventana (WAV, AIFF, FLAC, OGG o MP3, hasta 3 minutos).
+- O graba lo que hay en la pista: pon Slice Drift como efecto en la pista de la voz, pica el botón
+  rosa y dale play. Empieza solo cuando entra sonido y se detiene cuando paras (90 segundos máximo).
+  Mientras hay una muestra puesta, el audio original de esa pista se calla para que no suenen los dos.
+El audio se guarda dentro del proyecto, así que puedes mover o borrar el archivo original.
+
+TOCAR
+- Cada slice queda en una tecla, desde C2. Suena tal cual está en tu audio: la tecla no cambia la nota.
+- Jala la orilla rosa del teclado para elegir cuántos slices quieres, de 1 a 64.
+- Transient corta donde empieza cada sílaba o nota. Grid corta en partes iguales.
+- Single: suena nada más ese slice.
+- Thru: si no sueltas, sigue con los slices que vienen, como si le dieras play.
+En los dos, al soltar la tecla se calla.
+- Reverse: al revés. Loop: repite mientras sostienes. Poly: varias teclas a la vez.
+
+SYNC BPM
+Prendido, el audio sigue el tempo de tu proyecto sin cambiar de nota. El número es el BPM del audio.
+- Sale del nombre del archivo si lo trae ("voz 124bpm.wav") o del propio WAV. Si no, toma el de tu proyecto.
+- Si está mal, arrastra el botón hacia arriba o abajo, o dale clic derecho para escribirlo.
+- Al cambiar el tempo tarda un momento en ajustarse. Está pensado para un tempo fijo, no para
+  automatizaciones de tempo.
+
+PERILLAS
+Pitch y Formant mueven el audio completo, no cada slice. Attack y Release suavizan la entrada y la salida.
+Doble clic las regresa a su lugar.
+
+ARREGLAR LOS CORTES EN LA PANTALLA
+- Clic en un slice para oírlo. Arrastra un corte para moverlo. Doble clic para poner o quitar uno.
+- Rueda del ratón para acercarte.
+- Clic derecho en un slice: unir, cortar, o ponerle Reverse o Loop solo a ese.
+Desde el nombre del audio puedes exportar los slices en WAV a Documentos\Slice Drift.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+- Ya vienen conectadas las perillas CC 21 a 24 y 70 a 73.
+- MIDI > "Conectar mis 4 perillas": mueves una por una y listo. Clic derecho en una perilla la conecta suelta.
+- En MIDI también eliges en qué C empieza y si la fuerza cambia el volumen.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. El tempo, el tono y el formante usan
+Rubber Band Library, de Particular Programs Ltd (GPL 2 o posterior). Letra: Host Grotesk (OFL).

@@ -1,0 +1,26 @@
+{
+ "orden": 100,
+ "id": "harmonic-halo",
+ "nombre": "Harmonic Halo",
+ "titulo": "Scale Halo",
+ "funcion": "Todo a una escala",
+ "categoria": "Transformar",
+ "tamano": "chico",
+ "frase": "Convierte cualquier sonido en las notas de tu escala",
+ "version": "1.3.0",
+ "nuevo": "Ahora se llama Scale Halo y es más chico",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 752,
+  "alto": 520,
+  "x": 50,
+  "y": 117,
+  "w": 352,
+  "h": 352,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

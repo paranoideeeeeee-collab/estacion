@@ -1,0 +1,26 @@
+{
+ "orden": 40,
+ "id": "pixel-pulsar",
+ "nombre": "Pixel Pulsar",
+ "titulo": "Chip Pulsar",
+ "funcion": "Sinte de 8 bits",
+ "categoria": "Instrumentos",
+ "tamano": "chico",
+ "frase": "Sintetizador tipo Game Boy",
+ "version": "2.0.0",
+ "nuevo": "Ahora es Chip Pulsar: dos pulsos y ruido, hecho de cero",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 28,
+  "y": 109,
+  "w": 290,
+  "h": 110,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

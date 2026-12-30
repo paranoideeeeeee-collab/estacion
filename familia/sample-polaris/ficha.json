@@ -1,0 +1,26 @@
+{
+ "orden": 25,
+ "id": "sample-polaris",
+ "nombre": "Sample Polaris",
+ "titulo": "Sample Polaris",
+ "funcion": "Sampler de una nota",
+ "categoria": "Instrumentos",
+ "tamano": "grande",
+ "frase": "Mete un sonido y tócalo en todo el teclado",
+ "version": "1.0.0",
+ "nuevo": "Natural, Classic, coro, slide y nota automática",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 108,
+  "w": 289,
+  "h": 110,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

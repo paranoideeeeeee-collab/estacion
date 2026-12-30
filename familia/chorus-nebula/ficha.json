@@ -1,0 +1,26 @@
+{
+ "orden": 140,
+ "id": "chorus-nebula",
+ "nombre": "Chorus Nebula",
+ "titulo": "Chorus Nebula",
+ "funcion": "Chorus y phaser",
+ "categoria": "Movimiento y espacio",
+ "tamano": "chico",
+ "frase": "Chorus, flanger y phaser en uno solo",
+ "version": "1.1.0",
+ "nuevo": "Más chico, más simple y a juego con los demás",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 108,
+  "w": 289,
+  "h": 145,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

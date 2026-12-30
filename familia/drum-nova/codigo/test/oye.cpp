@@ -1,0 +1,4 @@
+#include "../src/Sonidos.h"
+#include <chrono>
+#include <cstdio>
+using namespace nova; int main (int c, char** v) { double tot = 0; for (auto& b : bases()) { auto t0 = std::chrono::steady_clock::now(); Audio a = cocina (b.n, "", -14, {}); double ms = std::chrono::duration<double, std::milli> (std::chrono::steady_clock::now() - t0).count(); tot += ms; bool mal = a.empty(); for (float x : a.l) mal = mal || ! std::isfinite (x); printf ("%-8s %.2fs pico %.2f son %.1f %.1fms%s\n", b.n, a.size() / kSR, pico (a), sonoridad (a), ms, mal ? " MAL" : ""); if (c > 1) { FILE* f = fopen ((std::string (v[1]) + "/" + b.n + ".f32").c_str(), "wb"); for (int i = 0; i < a.size(); ++i) { fwrite (&a.l[i], 4, 1, f); fwrite (&a.r[i], 4, 1, f); } fclose (f); } } printf ("%zu bases, %.0f ms\n", bases().size(), tot); }

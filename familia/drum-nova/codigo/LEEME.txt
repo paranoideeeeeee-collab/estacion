@@ -1,0 +1,45 @@
+DRUM NOVA 2.0.0 (Windows de 64 bits)
+Caja de ritmos: 16 sonidos para tocar y un secuenciador que se despliega.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Drum Nova.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un INSTRUMENTO: ponlo en una pista vacía.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+TOCAR
+- Clic en un botón, o tus pads y teclado MIDI. Van de C2 a D#3 en orden.
+- 63 kits en 27 géneros. Las flechas cambian de kit y el nombre abre el menú.
+- Arrastra un audio a un botón para poner tu sonido. Si sueltas varios, llenan los que siguen.
+- Clic derecho en un botón: cargar, mute, solo, su nota MIDI o su propia salida.
+
+LA PANTALLA
+- Muestra el sonido elegido. Jala las orillas para recortar el inicio o la cola. Clic: lo oyes.
+- Las flechas de arriba cambian solo ese sonido y dejan los demás.
+- Pitch, Length, Punch, Filter, Pan y Volume son del sonido elegido. Doble clic las regresa a su valor inicial.
+
+SEQUENCER
+- El botón Sequencer abre los pasos a la derecha. Lo de la izquierda se queda igual.
+- Clic pone o quita un golpe. Arrastrar a los lados pinta varios. Jalar arriba o abajo cambia la fuerza.
+- Clic derecho en un paso: dos, tres o cuatro golpes rapiditos.
+- M y S son Mute y Solo.
+- 1 a 4 son patrones de un compás. Clic derecho: copiar o vaciar. Chain los toca seguidos.
+- 72 secuencias por género, abajo. Van con cualquier kit y primero salen las del género del tuyo.
+- Con el botón de play prendido sigue al DAW. Con el DAW parado también se puede oír.
+- Send to track: arrástralo a una pista. En la flechita eliges MIDI o audio.
+  Después se para solo, para que no suene doble.
+
+LO TUYO
+Los kits y secuencias de fábrica no se pueden sobrescribir. Los tuyos se guardan en
+Documentos\Drum Nova. Tus sonidos viajan dentro del proyecto.
+
+LA VENTANA
+El botón del medio círculo cambia a modo oscuro. Se agranda desde la esquina.
+
+CONTROLADOR
+Botón MIDI: conecta tus 16 botones o tus 6 perillas en orden.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).
+Golpes de batería grabados: Virtuosity Drums, Big Rusty Drums, Swirly Drums y VCSL, todos CC0.

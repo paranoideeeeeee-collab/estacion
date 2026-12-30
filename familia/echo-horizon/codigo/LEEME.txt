@@ -1,0 +1,50 @@
+ECHO HORIZON 1.1.0 (Windows de 64 bits)
+Reverb y eco para voz y sintes.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Echo Horizon.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: va al final de la pista, después del autotune.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+LO PRINCIPAL
+- Dry / Wet: cuánto de tu sonido y cuánto de ambiente. Es lo primero que vas a mover.
+- Cola: qué tanto dura. Brillo: qué tan clara es.
+- Coro: la hace ancha y ochentera. Eco: repeticiones a tempo que van de lado a lado.
+- Octava: el ambiente sube una octava, como un coro lejano.
+
+LOS CINCO TIPOS
+Placa: clásica de pop. Estadio: grande y brillante. Sueño: entra suave y flota.
+Casete: tibia y con cinta. Infinito: enorme, para sostener acordes.
+
+SIDECHAIN
+Agacha el ambiente mientras cantas y lo deja crecer cuando te callas. La perilla dice cuánto.
+La flechita abre sus opciones:
+- Tu voz: se agacha con lo mismo que entra al plugin.
+- Otra pista: se agacha con un kick o con lo que quieras. En REAPER:
+  1. La pista donde está Echo Horizon necesita 4 canales (botón Route, "Track channels").
+  2. En la pista del kick, crea un envío hacia ella y en los canales de destino pon 3/4.
+- Qué tan rápido regresa: rápido, medio o lento.
+- Solo la reverb: para cuando la usas en un envío.
+
+FLORECER Y CONGELAR
+- Florecer: mantenlo apretado en la última palabra y la reverb se abre. Suéltalo y regresa solo.
+- Congelar: atrapa lo que está sonando y lo deja ahí. Encima puedes seguir tocando.
+Los dos se pueden automatizar.
+
+PRESETS
+40 en Voz, Sintes, Ambientes y Efecto. Los tuyos se guardan en Documentos\Echo Horizon\Presets.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+- Ya vienen conectadas las perillas CC 21 a 27 y 70 a 76. La rueda de modulación mueve Dry / Wet
+  y el pedal hace Florecer.
+- MIDI > "Conectar mis 7 perillas": mueves una por una y listo.
+- Clic derecho en cualquier perilla para conectarla suelta.
+En REAPER, manda el MIDI de tu controlador a la pista donde está el efecto.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

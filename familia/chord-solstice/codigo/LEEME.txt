@@ -1,0 +1,51 @@
+CHORD SOLSTICE 1.1.1 (Windows de 64 bits)
+Una tecla, un acorde completo. Para detonar ideas con apenas unas cuantas teclas.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Chord Solstice.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un INSTRUMENTO.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+CÓMO SE TOCA
+- Abajo del do de en medio (nota MIDI 60), las siete teclas blancas son siete acordes de tu tonalidad.
+- Las cinco negras los transforman mientras las tengas puestas: Flip (de mayor a menor y al revés), Sus (lo deja en
+  el aire), Lush (más notas), Dark (lo oscurece) y Slash (otra nota en el bajo). Se pueden juntar.
+- Del do de en medio para arriba es la melodía: siempre cae en notas del acorde.
+- También se toca con el ratón. Un clic en una negra la deja puesta y otro clic la quita.
+
+EL ARPA
+Con Harp prendido, pon un acorde y barre la tira o la rueda de pitch bend: cada pedacito es una cuerda y todas son notas
+del acorde. También sirve la de modulación, y el ratón sobre la pantalla. Si sueltas la tecla, sigue con el último
+acorde. Con Harp apagado vuelven a ser pitch y vibrato.
+
+LA GUÍA
+Las teclas con luz rosa abajo son sugerencias. Al principio, con cuáles puedes empezar; ya tocando, hacia dónde seguir:
+la más marcada es la que mejor queda. Clic derecho en el teclado de la pantalla para quitarla o ponerla.
+
+SONIDOS
+Sunset, Dusk, Velvet, Tape, Breath, Chapel, Glass y Music box.
+
+PERILLAS
+- Slide: cuánto tarda en abrirse el acorde. Con Bloom las notas nacen juntas y se abren; con Glide se resbalan desde
+  el acorde anterior.
+- Color: qué tan cargado va, de tres notas a muchas. Voicing: más grave o más agudo. Spread: juntas o abiertas.
+- Tone: brillo. Bass: el bajo. Space: reverb.
+Doble clic en una perilla la regresa a su valor inicial. Clic derecho: MIDI Learn. De fábrica usan los CC 21 a 27.
+
+AMBIENTES
+Nostalgic, Vintage, Pop, Dream, Blue, Night, Alt y Lost. Cada uno cambia los siete acordes.
+
+MIDI OUT
+Ponlo antes de otro sinte en la misma pista y prende MIDI out: el otro toca los acordes y este se queda callado.
+Slide, Tone y Space no pasan, porque son de su propio sonido. Con Bass en off no manda el bajo.
+
+LA NOTITA CON FLECHA
+Arrástrala a una pista y ahí cae lo último que tocaste, como MIDI.
+
+LA VENTANA
+El botón del medio círculo cambia a modo oscuro. Se agranda desde la esquina.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL). No trae samples.

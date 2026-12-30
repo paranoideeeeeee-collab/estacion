@@ -1,0 +1,26 @@
+{
+ "orden": 70,
+ "id": "formant-mirage",
+ "nombre": "Formant Mirage",
+ "titulo": "Formant Mirage",
+ "funcion": "Tono y formante",
+ "categoria": "Voz",
+ "tamano": "chico",
+ "frase": "Cambia el tono y el formante de una voz",
+ "version": "2.1.0",
+ "nuevo": "Más chico, más simple y a juego con los demás",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 70,
+  "w": 288,
+  "h": 184,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

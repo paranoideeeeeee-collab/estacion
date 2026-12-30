@@ -1,0 +1,57 @@
+VOCAL AURORA 2.0.0 (Windows de 64 bits)
+Clava una voz en las notas que tocas. Un acorde de tres notas = tu voz tres veces.
+
+INSTALAR
+1. Copia la carpeta "Vocal Aurora.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+   Si tenías la versión anterior, reemplázala.
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO, no un instrumento.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+CONECTARLO
+Va en la pista de la voz, y necesita que otra pista le mande las notas.
+
+Ableton Live
+1. Pon Vocal Aurora en la pista de audio de la voz.
+2. Crea una pista MIDI. En "MIDI To" elige la pista de la voz y, abajo, "Vocal Aurora".
+3. Toca ahí, o dibuja las notas en un clip. Para tocar en vivo, Monitor en "In".
+
+FL Studio
+1. Pon Vocal Aurora en el canal del mixer donde está la voz.
+2. En el engrane del plugin, pestaña de ajustes, ponle un número en "Input port".
+3. Agrega un "MIDI Out" con el mismo número en "Port" y escribe las notas en él.
+
+Otros DAWs: crea una pista MIDI y manda su salida a Vocal Aurora.
+Para probar sin MIDI, pulsa el teclado de la ventana mientras suena la voz.
+
+PERILLAS
+- Dry: cuánto se oye tu voz sin tocar, encima de las notas.
+- Lock: 100 % clavada como robot; más abajo deja pasar tu vibrato.
+- Timbre: voz más grave o más aguda sin cambiar de nota.
+- Glide: cuánto tarda en pasar de una nota a otra. En 0 salta de golpe.
+- Human: qué tan distintas son las copias entre sí. En 0 son idénticas.
+  Arriba de 70 % entra una segunda persona por nota.
+- Width: qué tanto se abren a los lados.
+Doble clic en una perilla la regresa a su valor inicial.
+
+BOTONES
+- Freeze: guarda la vocal que está sonando y la sigue cantando. Toca acordes encima y
+  tienes un pad de tu voz, aunque ya nadie cante. Si no hay voz, parpadea y espera.
+- Your voice: lo que se oye cuando no tocas nada. Dale clic para cambiarlo a Silence.
+- El medio círculo cambia a modo oscuro. La ventana se agranda desde la esquina.
+
+CONTROLADOR
+- Clic derecho en una perilla o botón > MIDI Learn, y mueve la tuya.
+- MIDI > "Conectar mis 6 perillas": gíralas en orden y listo.
+- Funcionan la rueda de tono y el pedal de sustain. Hasta 8 notas a la vez.
+
+PARA QUE SUENE BIEN
+- Usa una voz sola y limpia. Con reverb, ruido o dos personas se confunde.
+- Toca cerca de donde canta la voz; más de una octava ya se oye a efecto.
+- Agrega 36 ms de retraso, que tu DAW compensa solo al reproducir.
+
+"Vocal Aurora.exe" es para probarlo con micrófono. Usa audífonos: abre con la entrada
+apagada para que no chille; se enciende en "Settings...".
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

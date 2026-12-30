@@ -1,0 +1,26 @@
+{
+ "orden": 50,
+ "id": "tonal-constellation",
+ "nombre": "Tonal Constellation",
+ "titulo": "Tune Constellation",
+ "funcion": "Afinador de voz",
+ "categoria": "Voz",
+ "tamano": "grande",
+ "frase": "Afina solo o nota por nota",
+ "version": "1.2.0",
+ "nuevo": "Ahora se llama Tune Constellation",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 507,
+  "alto": 520,
+  "x": 51,
+  "y": 84,
+  "w": 429,
+  "h": 235,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

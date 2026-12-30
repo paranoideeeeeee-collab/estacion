@@ -1,0 +1,1 @@
+    if (modo == "cuadros") { abre(); p.pon (H::Color, 0.6f); anda (2); for (int k = 0; k < 56; ++k) { for (int q = 0; q < 2; ++q) { bloque ((int) (sr * 0.035)); reloj += 0.035; e->timerCallback(); } foto ("c" + juce::String (k + 1).paddedLeft ('0', 2), 1.6f); } return 0; }

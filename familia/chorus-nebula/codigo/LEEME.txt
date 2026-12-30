@@ -1,0 +1,40 @@
+CHORUS NEBULA 1.1.0 (Windows de 64 bits)
+Chorus, flanger y phaser en un solo plugin, con las mismas perillas para los tres. Sin latencia.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Chorus Nebula.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo en la pista que quieras mover.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+LOS TRES MODOS
+- Chorus: copias de tu sonido, cada una un poquito desafinada. Engorda y ensancha.
+- Flanger: el barrido de avión. Con Feedback se pone metálico.
+- Phaser: huecos que recorren el sonido. Más suave y psicodélico.
+
+EL MOVIMIENTO (los cinco dibujitos)
+Suave, recto, al azar, y dos que no se acaban nunca: siempre subiendo o siempre bajando.
+
+PERILLAS
+- Depth: qué tanto se mueve.
+- Rate: qué tan rápido. Con Sync prendido va al tempo de tu proyecto, de 8 compases a 1/32.
+- Feedback: cuánto regresa a sí mismo. Hacia la derecha suena más filoso; hacia la izquierda, más hueco.
+- Voices: cuántas copias suenan, de 1 a 8 en Chorus y de 1 a 4 en Flanger. En Phaser se llama Stages: cuántos
+  filtros usa, de 4 a 24.
+- Width: qué tan abierto queda a los lados.
+- Low: lo que esté abajo de esa frecuencia no se mueve, para que el bajo no se maree.
+- Mix: mezcla con el original. A la mitad es donde más se nota el Flanger y el Phaser.
+
+PRESETS Y DADO
+60 presets. El dado sortea uno nuevo y la flecha de al lado deshace. Los tuyos se guardan en
+Documentos\Chorus Nebula\Presets.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+Los CC 21 a 27 mueven Depth, Rate, Feedback, Voices, Width, Low y Mix. Clic derecho en una perilla > MIDI Learn.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

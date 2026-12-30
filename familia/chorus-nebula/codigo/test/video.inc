@@ -1,0 +1,1 @@
+    if (modo == "cuadros") { tempo.va = true; tempo.bpm = 122; p.aplica (4); p.toca (P::Hz, 0.51f); p.toca (P::Depth, 0.6f); abre(); anda (1.4); for (int k = 0; k < 56; ++k) { for (int q = 0; q < 2; ++q) { bloque ((int) (sr * 0.035)); reloj += 0.035; e->timerCallback(); } foto ("c" + juce::String (k + 1).paddedLeft ('0', 2), 1.6f); } return 0; }

@@ -1,0 +1,50 @@
+SAMPLE POLARIS 1.0.0 (Windows de 64 bits)
+Un sampler sencillo: metes un sonido y lo tocas en todo el teclado. Pensado primero para voz: una sola nota cantada
+alcanza para hacer melodías y acordes.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Sample Polaris.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un INSTRUMENTO: ponlo en una pista MIDI.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+PONER TU SONIDO
+- Arrástralo a la ventana, o pica el nombre para abrirlo. Sirven wav, aif, mp3, flac y ogg, hasta 20 segundos.
+- O grábalo con el punto rosa: graba el audio que llegue a esa pista. Pícalo otra vez para terminar, o para el proyecto.
+Quita solo el silencio de los lados y busca qué nota es. Si se equivoca, pica la nota y corrígela ahí.
+El sonido se guarda dentro de tu proyecto: aunque muevas o borres el archivo, ahí sigue.
+
+LOS MODOS
+- Natural: cambia la nota sin cambiar la voz. No suena a ardilla ni a monstruo.
+- Classic: acelera o frena la grabación, como los samplers de antes. Aquí sí hay ardilla y monstruo.
+- Poly: acordes. Mono: una nota a la vez, y si ligas dos teclas no vuelve a empezar.
+La nota dura lo que dejes la tecla, aunque tu sonido sea cortito. Los golpes, como un tambor, suenan una sola vez.
+
+PERILLAS
+- Start: desde qué parte de tu sonido empieza. Súbela si no quieres oír la consonante o la entrada.
+- Attack y Release: qué tan suave entra y cuánto tarda en irse.
+- Slide: cuánto tarda en resbalar de una nota a otra.
+- Formant: la voz más chica o más grande sin cambiar la nota. Solo en Natural.
+- Vibrato: entra poquito después de que empieza la nota. La rueda de modulación le sube más.
+- Choir: cuántas voces cantan a la vez, de 1 a 5.
+- Space: el cuarto donde suena.
+Doble clic en una perilla la regresa a su valor inicial.
+
+PARA QUE SUENE MEJOR
+- Una sola nota, sostenida y sin mucha reverb.
+- En Natural lo mejor es una voz o un instrumento de una nota. Si metes un acorde ya hecho, suena como en Classic.
+- Cerca de la nota original es donde más real se oye; a dos octavas ya es más efecto.
+- Con Chord Solstice antes en la misma pista, y su salida MIDI prendida, tu voz canta los acordes.
+
+CONTROLADOR
+Clic derecho en una perilla > MIDI Learn, y mueve la tuya. En REAPER funciona en cualquier pista. Si la pista recibe
+MIDI, los CC 21 a 28 mueven las ocho sin hacer nada. También responde al pitch bend, la rueda y el pedal.
+Si no lo detecta: en REAPER, Preferences > MIDI Inputs, clic derecho en tu controlador y prende Enable input.
+
+LA VENTANA
+La pantalla es el retrato de tu sonido: cada uno se ve distinto. El botón del medio círculo cambia a modo oscuro.
+Se agranda desde la esquina.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

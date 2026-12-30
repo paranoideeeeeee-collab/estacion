@@ -1,0 +1,4 @@
+Windows o Mac:  cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+                cmake --build build --config Release
+Necesita JUCE 7.0.12 (ver CMakeLists.txt). La versión de Mac no se ha probado todavía.
+Los golpes de batería grabados (sonidos/ac) son de dominio público, CC0. De dónde sale cada uno: sonidos/arma.py

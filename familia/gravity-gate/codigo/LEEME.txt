@@ -1,0 +1,32 @@
+GRAVITY GATE 1.1.0 (Windows de 64 bits)
+Una compuerta (gate) sin latencia: solo sale lo que suena con fuerza. El ruido, las colas y las respiraciones se quedan.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Gravity Gate.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo en la pista que quieras limpiar.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+CONTROLES
+- Threshold: qué tan fuerte tiene que sonar algo para pasar. Abajo del todo (off) pasa todo, intacto.
+- Attack: qué tan rápido abre. Si oyes un clic al abrir, súbelo tantito.
+- Hold: cuánto se queda abierta antes de empezar a cerrar.
+- Release: qué tan suave cierra. Largo deja respirar las colas; corto las corta en seco.
+- Range: cuánto baja lo que no pasa. Abajo del todo (mute) es silencio total; en -12 dB solo queda más quedito.
+- Side: la compuerta escucha a otra pista en vez de a la suya.
+
+SIDE EN REAPER
+1. Pon Gravity Gate en la pista que quieres cortar (por ejemplo, un sinte sostenido).
+2. Desde la pista de batería haz un envío hacia ella y en el envío elige los canales 3/4 como destino.
+3. Prende Side y ajusta Threshold.
+Si prendes Side sin mandarle nada, la compuerta no oye nada y se queda cerrada.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+Los CC 21 a 25 mueven Threshold, Attack, Hold, Release y Range. Clic derecho en una perilla > MIDI Learn para usar otro.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

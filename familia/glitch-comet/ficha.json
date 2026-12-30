@@ -1,0 +1,26 @@
+{
+ "orden": 80,
+ "id": "glitch-comet",
+ "nombre": "Glitch Comet",
+ "titulo": "Glitch Comet",
+ "funcion": "Glitch a tempo",
+ "categoria": "Transformar",
+ "tamano": "grande",
+ "frase": "Doce efectos de glitch a tempo",
+ "version": "2.1.0",
+ "nuevo": "Más chico, más simple y a juego con los demás",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 1040,
+  "alto": 322,
+  "x": 333,
+  "y": 59,
+  "w": 374,
+  "h": 201,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

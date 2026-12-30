@@ -1,0 +1,61 @@
+GLITCH COMET 2.1.0 (Windows de 64 bits)
+Doce efectos de glitch en una cuadrícula, siempre a tempo.
+
+INSTALAR
+1. Copia la carpeta "Glitch Comet.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+   Si tenías la versión 1, reemplázala. Lo que guardaste con la 1 no se abre en la 2.
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo después de tu instrumento.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+LA PANTALLA
+- Un renglón por efecto. Clic en un hueco pone un bloque; arrastra para hacerlo largo.
+- Arrastra un bloque para moverlo, también a otro efecto. Jala su orilla para alargarlo.
+- Clic derecho o doble clic lo borra. Clic derecho y arrastrar borra varios.
+- Puede haber varios efectos al mismo tiempo. El sonido los recorre de arriba a abajo:
+  arrastra un nombre hacia arriba o abajo para cambiar el orden.
+- El puntito junto al nombre apaga el efecto. La barrita es su mezcla y la S lo deja solo.
+
+LOS EFECTOS (elige uno y sus perillas aparecen a la izquierda)
+- Repetir: de Inicio a Final en lo que dura Viaje. Si los igualas, zumbido parejo.
+- Barajar: corta lo que ya sonó y lo toca en otro orden.
+- Reversa: lo que acaba de sonar, al revés. Puntos A y B: qué pedazo.
+- Estirar: granitos. Velocidad 0 congela, negativa va para atrás.
+- Cinta: se frena, arranca o las dos.
+- Anillo: campana, robot. "En tu escala" lo afina.
+- Triturar: baja bits y frecuencia.      - Romper: cuatro distorsiones.
+- Cortar: dibuja las barras de volumen.  - Eco: su cola sigue al acabar el bloque.
+- Hielo: congela, revuelve o quiebra.    - Cristal: resuena en las notas de tu escala.
+Seguir (en algunos): la perilla se mueve sola con el volumen de lo que entra.
+
+SALIDA (derecha)
+Filtro, mezcla, paneo y volumen de ese efecto. Suerte: qué tan seguido entran sus bloques.
+
+ABAJO
+- Azar y Mutar de la izquierda: solo el efecto elegido.
+- Flechas: deshacer y rehacer.
+- A a H: ocho escenas, cada una con sus bloques y sus perillas. "Escena" se automatiza.
+- 4 tiempos, 1/16: largo de la vuelta, tamaño del paso y swing.
+- Fm: tu nota y escala. Ponla igual que tu canción.
+
+ARRIBA
+- Azar: todo nuevo, solo con los efectos prendidos. Mutar: cambia un poquito lo que hay.
+- Tres puntos: solo bloques, solo perillas, copiar, pegar o vaciar la escena.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+- MIDI > "Conectar mis 8 perillas": siguen al efecto que tengas elegido.
+- Clic derecho en una perilla > MIDI Learn: esa queda fija.
+- MIDI > "Do a Sol: cambian de escena", o "Solo suena al tocar una nota".
+
+PRESETS
+19 en Candy, Ritmo, Textura y Extremo; cada uno trae cuatro escenas (A a D).
+Los tuyos se guardan en Documentos\Glitch Comet\Presets.
+
+No agrega retraso.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).
+Inspirado en la forma de trabajar de Glitch 2, de Kieran Foster (illformed). No usa su código.

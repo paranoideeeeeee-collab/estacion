@@ -1,0 +1,26 @@
+{
+ "orden": 110,
+ "id": "bit-dust",
+ "nombre": "Bit Dust",
+ "titulo": "Bit Dust",
+ "funcion": "Baja la calidad",
+ "categoria": "Transformar",
+ "tamano": "chico",
+ "frase": "Bitcrusher de una sola perilla",
+ "version": "1.1.0",
+ "nuevo": "Siempre horizontal y chiquito",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 751,
+  "alto": 520,
+  "x": 51,
+  "y": 117,
+  "w": 351,
+  "h": 352,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

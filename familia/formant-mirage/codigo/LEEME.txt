@@ -1,0 +1,41 @@
+FORMANT MIRAGE 2.1.0 (Windows de 64 bits)
+Cambia el tono y el formante de una voz, cada uno por su lado.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Formant Mirage.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo en la pista de voz.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+Trabaja con una voz a la vez. Con acordes o una mezcla completa no va a sonar bien.
+
+LAS PERILLAS
+- Pitch: sube o baja la nota sin cambiar a la persona.
+- Formant: cambia el tamaño de la boca sin cambiar la nota. Arriba más chica, abajo más grande.
+- La cadenita entre los dos: el formante sigue al tono, como acelerar o frenar una cinta.
+- Drive: calienta y ensucia la voz. El volumen se queda igual.
+- Mix: tu voz original contra la cambiada.
+Pitch y Formant van de semitono en semitono; con Shift, en fracciones. Doble clic regresa a cero.
+La pantalla también se arrastra: arriba y abajo es Pitch, a los lados Formant.
+
+LOS TRES MODOS
+- Transpose: respeta tu melodía. Si tocas una tecla, transpone desde el Do central.
+- Quantize: cae dura en las notas de tu escala. Clic otra vez para elegir nota y escala.
+- Robot: una sola nota, o las que toques en tu teclado. Clic otra vez para elegirla.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+Ya vienen conectadas las perillas CC 21 a 24 y 70 a 73. Clic derecho en una perilla para conectar otra,
+o MIDI > "Conectar mis 4 perillas" y gíralas en orden.
+
+SI VIENES DE LA VERSIÓN 1
+Tus proyectos abren y suenan igual. Si alguno usaba Melodía, Susurro, Calor, Boca o Doble, arriba sale
+un aviso rosa: dale clic para quitar esos efectos. Los presets ya no están; tus archivos siguen en
+Documentos\Formant Mirage\Presets, pero esta versión no los abre.
+
+Agrega unos 42 ms de retraso, que tu DAW compensa solo al reproducir. Para grabar, escúchate sin él.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

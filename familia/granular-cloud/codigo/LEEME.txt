@@ -1,0 +1,52 @@
+GRANULAR CLOUD 2.2.0 (Windows de 64 bits)
+
+INSTALAR
+1. Copia la carpeta "Granular Cloud.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+   Si tenías la versión anterior, reemplázala.
+2. Abre tu DAW y vuelve a buscar plugins. Aparece como instrumento: Granular Cloud.
+
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+EMPEZAR
+- Arrastra un sample a la ventana (WAV, AIFF, MP3, FLAC u OGG) y toca.
+- Melodía: las teclas tocan el sample afinado.
+- Trozos: corta el sample en sus golpes y cada tecla o pad toca uno, desde el primer do.
+- Hold deja sonando las notas.
+- El botón de escala empieza en "Libre". Si eliges Fm, por ejemplo, las notas fuera de
+  la escala se corrigen solas. Ahí también está "Acorde con un dedo".
+
+PERILLAS
+- Posición: qué parte del sample suena.      Dispersión: qué tanto se riega alrededor.
+- Tamaño: largo de cada grano.               Ritmo: granos al tempo del DAW, o libres.
+- Bombeo: efecto de sidechain.               Brillo: filtro.
+- Espacio: reverb.                           Subida: riser; al bajarla de golpe limpia la cola.
+- Pro abre los controles finos.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+- Clic derecho en cualquier perilla > MIDI Learn, y mueve la tuya.
+- MIDI > "Conectar mis 8 perillas": gíralas en orden y listo. Se queda guardado.
+- La rueda de modulación mueve Subida, si no la conectas a otra cosa.
+- El punto del botón MIDI se enciende cuando llega algo de tu controlador.
+
+PRESETS
+- Son 40 y solo cambian la configuración: respetan tu sample y tu Posición.
+- El dado inventa uno. Clic derecho en el dado: Deshacer y Rehacer.
+- Los tuyos se guardan en Documentos\Granular Cloud\Presets.
+
+GRABAR TU SAMPLE
+Grabar captura lo que le entra al plugin y lo carga como sample. Lo que sale de la nube no se graba.
+En REAPER:
+1. Manda la pista que quieras (voz, guitarra, otro sinte) a la pista de Granular Cloud: arrastra su
+   botón de envíos ("Route") hasta ella. Deja los canales 1/2.
+2. Pulsa Grabar y dale play, o canta o toca. Empieza solo con el primer sonido.
+3. Pulsa otra vez para parar. La toma queda cargada, sin silencios en las orillas y afinada.
+Si es un micrófono, actívale la grabación y el monitoreo a su pista para que el sonido llegue.
+Caben hasta 3 minutos. Las tomas se guardan en Documentos\Granular Cloud\Tomas (WAV de 24 bits);
+para verlas, pulsa el nombre del sample > Abrir mis tomas.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

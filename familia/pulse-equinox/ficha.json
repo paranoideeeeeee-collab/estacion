@@ -1,0 +1,26 @@
+{
+ "orden": 135,
+ "id": "pulse-equinox",
+ "nombre": "Pulse Equinox",
+ "titulo": "Pulse Equinox",
+ "funcion": "Ritmo y sidechain",
+ "categoria": "Movimiento y espacio",
+ "tamano": "grande",
+ "frase": "Simula el sidechain o corta el sonido, a tempo",
+ "version": "1.0.0",
+ "nuevo": "Pump, Chop, 16 pasos, 42 ritmos y dado",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 108,
+  "w": 289,
+  "h": 128,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

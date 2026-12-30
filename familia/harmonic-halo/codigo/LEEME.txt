@@ -1,0 +1,35 @@
+SCALE HALO 1.3.0 (Windows de 64 bits)
+Convierte cualquier sonido en las notas de tu escala: ruido, baterías, voces, lo que sea.
+Antes se llamaba Harmonic Halo: tus proyectos lo siguen encontrando.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Harmonic Halo.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo en la pista que quieras colorear. Aparece como Scale Halo.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+CÓMO SE USA
+- La perilla grande es todo el efecto: a la izquierda está tu sonido original, a la derecha quedan puras notas.
+  Doble clic la regresa.
+- El botón "C minor" abre las notas: tono, 15 escalas y un teclado para prender o apagar las que quieras.
+- Fine desafina todo un poquito. Ring es cuánto se quedan sonando las notas: corto es seco, largo es casi un pad.
+- La barra de abajo es el rango donde actúa. Lo de afuera se queda como estaba: por ejemplo, súbela de 150 Hz
+  para no tocar tu bombo. Doble clic la abre completa, y con Shift la mueves con precisión.
+
+MODO MIDI (para tocar las notas)
+Abre el botón de las notas y elige MIDI. Las teclas que aprietes son las notas que suenan.
+- Al soltarlas, regresa tu sonido original.
+- En REAPER, con una pista MIDI o tu controlador:
+  1. En la pista MIDI, abre el botón de ruteo y agrega un envío (send) a la pista que tiene Scale Halo.
+  2. En ese envío, pon Audio en "None" y deja MIDI en "All".
+  3. Pon tus notas en la pista MIDI, o ármala para grabar y toca tu controlador.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+- El CC 21 mueve la perilla. Clic derecho en ella > MIDI Learn para usar otra perilla.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

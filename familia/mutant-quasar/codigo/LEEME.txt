@@ -1,0 +1,44 @@
+DESTROY QUASAR 1.1.0 (Windows de 64 bits)
+Transforma cualquier sonido en algo raro y con carácter, sin que deje de ser él: conserva sus notas y su golpe.
+Antes se llamaba Mutant Quasar: tus proyectos lo siguen encontrando.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Mutant Quasar.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo después de tu instrumento o en cualquier pista.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+CÓMO SE USA
+Pica un preset o el dado y mueve Mutate. Con eso ya tienes para rato.
+
+- Mutate: qué tanto se transforma todo. En cero, tu sonido pasa intacto.
+- Keep: cuánto conserva el golpe y la forma del original. Arriba sigue pegando como tu piano; abajo se suelta.
+- Tone: más oscuro o más brillante.
+- Mix: mezcla con el original.
+
+LAS CUATRO ETAPAS (la perilla dice cuánto y el botón de abajo dice cómo)
+- Body, de qué está hecho: Choir, Super, Glass, Wire, Bow, Ghost, Giant, Tiny, Gloss.
+- Break, cómo se rompe: Tape, Fuzz, Clip, Fold, Crush, Squash, Codec, Static, Shred.
+- Move, cómo se mueve (a tempo): Stutter, Chop, Wobble, Flutter, Tremor, Scatter, Reverse, Pump, Dive.
+- Air, qué lo rodea: Haze, Wall, Shimmer, Bloom, Echo, Smear, Wide, Grains.
+El menú de cada etapa se queda abierto para que vayas probando mientras suena, y te dice qué hace cada una.
+
+EL DADO
+Clic en el dado: sortea todo. Clic derecho en el botón de una etapa: sortea solo esa. La flecha de al lado deshace.
+
+TUS PRESETS
+Menú de presets > Guardar. Se quedan en Documentos\Mutant Quasar\Presets.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+Los CC 21 a 28 mueven Mutate, Body, Break, Move, Air, Keep, Tone y Mix. Clic derecho en una perilla > MIDI Learn para usar otro.
+
+NOTA
+Algunos tipos de Body y Break necesitan escuchar un pedacito antes de transformarlo y llegan unas milésimas tarde.
+Si quieres que el golpe caiga exacto, sube Keep.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

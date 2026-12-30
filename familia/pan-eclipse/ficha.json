@@ -1,0 +1,26 @@
+{
+ "orden": 150,
+ "id": "pan-eclipse",
+ "nombre": "Pan Eclipse",
+ "titulo": "Pan Eclipse",
+ "funcion": "Paneo",
+ "categoria": "Movimiento y espacio",
+ "tamano": "chico",
+ "frase": "Autopaner que también pasa por atrás de ti",
+ "version": "1.1.0",
+ "nuevo": "Behind ahora se prende y se apaga",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 70,
+  "w": 289,
+  "h": 189,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

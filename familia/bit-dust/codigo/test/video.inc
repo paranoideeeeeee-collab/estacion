@@ -1,0 +1,1 @@
+    if (argc > 3 && juce::String (argv[3]) == "cuadros") { abre(); pon (0.42f, false); anda (1.5); for (int k = 0; k < 56; ++k) { pon (0.42f + 0.16f * (float) std::sin (k * 0.131), false); for (int q = 0; q < 2; ++q) { bloque ((int) (sr * 0.035)); reloj += 0.035; e->timerCallback(); } foto ("c" + juce::String (k + 1).paddedLeft ('0', 2), 1.5f); } return 0; }

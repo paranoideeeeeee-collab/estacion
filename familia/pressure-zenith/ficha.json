@@ -1,0 +1,26 @@
+{
+ "orden": 160,
+ "id": "pressure-zenith",
+ "nombre": "Pressure Zenith",
+ "titulo": "Comp Zenith",
+ "funcion": "Compresor",
+ "categoria": "Dinámica",
+ "tamano": "grande",
+ "frase": "Compresor estilo OTT: aplasta lo fuerte y sube lo bajito",
+ "version": "2.0.0",
+ "nuevo": "Ahora se llama Comp Zenith y aprieta como el OTT",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 70,
+  "w": 289,
+  "h": 200,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

@@ -1,0 +1,33 @@
+PAN ECLIPSE 1.1.0 (Windows de 64 bits)
+Un autopaner: tu sonido se mueve de lado a lado y, si quieres, también pasa por atrás de ti.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Pan Eclipse.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo en la pista que quieras mover.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+CONTROLES
+- Width: qué tanto se va a los lados. En cero, tu sonido queda intacto.
+- Rate: cuánto tarda una vuelta completa, de 4 compases a 1/32.
+- Sync: prendido va al tempo de tu proyecto; apagado, Rate va libre, en Hz.
+- Behind: apagado, solo panea. Prendido, el sonido también pasa por atrás de ti: más lejos y más opaco.
+  Se nota mucho más con audífonos. Tus proyectos de antes lo traen prendido.
+- Depth: qué tanto se aleja al pasar por atrás. Solo cuenta con Behind prendido.
+- Low: lo que esté abajo de esa frecuencia se queda al centro. Para mover una mezcla completa o un bajo,
+  prueba entre 120 y 200 Hz.
+- Las cinco formas: suave, recta, barrido de izquierda a derecha, saltos y al azar.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+Los CC 21 a 24 mueven Width, Rate, Depth y Low. Clic derecho en una perilla > MIDI Learn para usar otra.
+
+OJO CON LAS PISTAS MONO
+Para que se oiga el movimiento, la salida de la pista tiene que ser estéreo. Con Behind prendido, revisa cómo suena
+en mono si tu mezcla lo necesita.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

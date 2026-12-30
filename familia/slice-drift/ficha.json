@@ -1,0 +1,26 @@
+{
+ "orden": 20,
+ "id": "slice-drift",
+ "nombre": "Slice Drift",
+ "titulo": "Slice Drift",
+ "funcion": "Corta samples",
+ "categoria": "Instrumentos",
+ "tamano": "grande",
+ "frase": "Corta una voz y tócala en el teclado",
+ "version": "1.1.0",
+ "nuevo": "Más chico, más simple y a juego con los demás",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 520,
+  "alto": 520,
+  "x": 31,
+  "y": 63,
+  "w": 457,
+  "h": 233,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

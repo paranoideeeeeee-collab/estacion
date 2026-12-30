@@ -1,0 +1,46 @@
+LFO MERIDIAN 2.0.0 (Windows de 64 bits)
+Un LFO para lo que quieras: voz, sintetizador, texturas o batería. Hace que el sonido se vaya, vuelva, tiemble o gire, libre o a tempo. Antes se llamaba Motion Meridian: tus proyectos lo siguen encontrando.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Motion Meridian.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo en la pista que quieras mover. Aparece como LFO Meridian.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+
+EL MOVIMIENTO
+- Speed: qué tan rápido.
+- Free o Tempo: libre va de una vuelta cada medio minuto a 40 por segundo; en Tempo va en compases (de 8 bars
+  a 1/32) y se pega a tu proyecto.
+- Los cinco dibujitos: la forma del movimiento. Suave, pico, rampa, escalón y saltos al azar.
+- Depth: cuánto mueve todo.
+- La pantalla: agárrala con el ratón y mueve el LFO a mano, de lado a lado.
+
+LO QUE MUEVE
+- Volume: el volumen.
+- Filter: a la derecha se come los agudos; a la izquierda, los graves.
+- Pitch: el tono, hasta una octava arriba y abajo.
+- Pan: de un lado al otro.
+- Space: la distancia. El sonido se aleja en un cuarto grande y regresa.
+
+AUTOMATIZAR
+Todo se puede automatizar en tu DAW. Lo que haces con el ratón sobre la pantalla no se graba: para eso usa Speed.
+
+RETRASO
+Con Pitch en off no hay. Con Pitch hay un poquito, entre 3 y 46 milésimas de segundo.
+
+PRESETS Y DADO
+48 presets. Algunos se aceleran o frenan solos: eso ya viene adentro del preset. El dado sortea uno nuevo y la flecha de al lado deshace. Los tuyos se guardan en
+Documentos\Motion Meridian\Presets.
+
+Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
+La ventana se agranda desde la esquina.
+
+CONTROLADOR
+Clic derecho en una perilla > MIDI Learn, y mueve la tuya. En REAPER funciona en cualquier pista, aunque sea
+de audio y sin armarla. Vale solo para ese plugin y se guarda en tu proyecto.
+Si no lo detecta: en REAPER, Preferences > MIDI Inputs, clic derecho en tu controlador y prende Enable input.
+Si la pista recibe MIDI, los CC 21 a 27 mueven Speed, Depth, Volume, Filter, Pitch, Pan y Space sin hacer nada.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).
