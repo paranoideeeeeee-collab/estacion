@@ -512,38 +512,39 @@
    "id": "echo-horizon",
    "nombre": "Echo Horizon",
    "titulo": "Echo Horizon",
-   "funcion": "Reverb y eco",
+   "funcion": "Reverb y delay",
    "categoria": "Movimiento y espacio",
    "tamano": "grande",
-   "frase": "Reverb y eco para voz y sintes",
-   "version": "1.1.0",
-   "nuevo": "Más chico, más simple y a juego con los demás",
+   "frase": "Reverb y delay cálidos, juntos o por separado, fáciles para voces",
+   "version": "2.0.0",
+   "nuevo": "Nuevo por dentro y por fuera: reverb y delay por separado, los dos con calidez de cinta, y 32 presets",
    "cuadros": 48,
    "columnas": 6,
    "ms": 70,
    "ventana": {
-    "ancho": 509,
+    "ancho": 520,
     "alto": 520,
-    "x": 30,
-    "y": 92,
-    "w": 448,
-    "h": 241,
+    "x": 32,
+    "y": 63,
+    "w": 456,
+    "h": 247,
     "cuadros": 48,
     "columnas": 6,
     "ms": 70,
     "imagen": "pantallas/echo-horizon-ventana.png",
-    "sha256": "5d38e6a98592c6574341f5eb0f8e531c62ce159f1e76d27d4bcd66e4ecdcfd3b",
+    "sha256": "25c9c9d51030761a6b482892109f013bd34052f2cb6133b3d5cbc453dcfd6226",
     "vivo": "pantallas/echo-horizon-vivo.jpg",
-    "sha256vivo": "ee4043745532d7eaeae492a16b49c36a708dc7852a734968116c73da236d2c27"
+    "sha256vivo": "684af771616b8e04d1c7434807afa8e7848927cd7c97a54b25e69c12e717f6fc"
    },
-   "archivo": "descargas/echo-horizon-1.1.0.zip",
-   "sha256": "768e79e56a25761616fa44542bf197cf0d3ffff183764870e772c312c8f67711",
-   "peso": 5061668,
    "huellas": {
     "1.0.0": "0b4bb678a3f3ff11d86c20dd910e3bde656f7c21606a3ee4c77fe084432cb63b",
     "1.0.1": "9bda861f56914972f59eae05d7b6635c3b0f8d63b80ea3fa54826388ab7627b7",
-    "1.1.0": "d25fb4774553853e10db113511a0c850beff94b8b065c5eccf8cc80e7b37085d"
+    "1.1.0": "d25fb4774553853e10db113511a0c850beff94b8b065c5eccf8cc80e7b37085d",
+    "2.0.0": "41d2137b9eebd52d56f404b9729502454eaa362b0bf297dfb3336fe167aa6ec5"
    },
+   "archivo": "descargas/echo-horizon-2.0.0.zip",
+   "sha256": "52db27f6d12c68991f81a82f67f28e01bceeb8b2d13619266cedf8e569bec8a3",
+   "peso": 5266234,
    "pantalla": "pantallas/echo-horizon.png"
   },
   {
@@ -574,12 +575,12 @@
     "vivo": "pantallas/motion-orbit-vivo.jpg",
     "sha256vivo": "766f4b92546ab6eeb91ca23188b8c200fd517f4398f489b50cbbfc7b2d201ce0"
    },
-   "huellas": {
-    "1.0.0": "7d0d306ec42e791822a90b2d74e43faf2ed99ee372b63612f034ccc5f5df6da0"
-   },
    "archivo": "descargas/motion-orbit-1.0.0.zip",
    "sha256": "cc7c017e677f6e7377e573e2b007a4cef62baaf506318a871111048605a105c3",
    "peso": 4297394,
+   "huellas": {
+    "1.0.0": "7d0d306ec42e791822a90b2d74e43faf2ed99ee372b63612f034ccc5f5df6da0"
+   },
    "pantalla": "pantallas/motion-orbit.png"
   },
   {

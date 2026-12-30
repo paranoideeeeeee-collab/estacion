@@ -34,25 +34,16 @@ private:
 class VolumeBar : public juce::Component
 {
 public:
-    VolumeBar (EchoProcessor& p) : proc (p) {} void paint (juce::Graphics&) override; void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseUp (const juce::MouseEvent&) override; void mouseDoubleClick (const juce::MouseEvent&) override { proc.pon (Volumen, 0.7f); } void tick(); std::function<void()> onRight; bool waiting = false;
+    VolumeBar (EchoProcessor& p) : proc (p) {} void paint (juce::Graphics&) override; void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseUp (const juce::MouseEvent&) override; void mouseDoubleClick (const juce::MouseEvent&) override { proc.toca (EchoProcessor::Volume, 0.7f); } void tick(); std::function<void()> onRight; bool waiting = false;
 private:
     float len() const { return (float) getWidth() - 28; } EchoProcessor& proc; float meter = 0, shown = -1; bool dragging = false; double hot = 0;
 };
-// Sidechain: interruptor a la izquierda, y el resto abre su menu
-class Interruptor : public juce::Component
+class Prende : public juce::Component                                               // apagador chiquito con el nombre de su lado
 {
 public:
-    Interruptor (Fonts& f) : fonts (f) {} void paint (juce::Graphics&) override; void mouseEnter (const juce::MouseEvent&) override { repaint(); } void mouseExit (const juce::MouseEvent&) override { repaint(); } void mouseDown (const juce::MouseEvent& e) override { if (e.mods.isPopupMenu()) { if (onRight) onRight(); } else if (e.position.x < 44) { if (onCambia) onCambia(); } else if (onMenu) onMenu(); } template <class T> void set (T& c, T v) { if (c != v) { c = v; repaint(); } } juce::String text; bool on = false; std::function<void()> onCambia, onMenu, onRight;
+    Prende (Fonts& f, EchoProcessor& p, int cual_, juce::String t) : fonts (f), proc (p), cual (cual_), text (std::move (t)) { setMouseCursor (juce::MouseCursor::PointingHandCursor); } void paint (juce::Graphics&) override; void mouseEnter (const juce::MouseEvent&) override { repaint(); } void mouseExit (const juce::MouseEvent&) override { repaint(); } void mouseDown (const juce::MouseEvent& e) override { if (! e.mods.isPopupMenu()) proc.toca (cual, proc.si (cual) ? 0.0f : 1.0f); } void tick() { const float q = proc.si (cual) ? 1.0f : 0.0f; if (std::abs (q - va) > 0.004f) { va += (q - va) * 0.4f; repaint(); } else if (va != q) { va = q; repaint(); } }
 private:
-    Fonts& fonts;
-};
-// Florecer: solo mientras lo tienes apretado
-class Aprieta : public juce::Component
-{
-public:
-    Aprieta (Fonts& f, juce::String t) : fonts (f), text (std::move (t)) {} void paint (juce::Graphics&) override; void mouseEnter (const juce::MouseEvent&) override { repaint(); } void mouseExit (const juce::MouseEvent&) override { repaint(); } void mouseDown (const juce::MouseEvent& e) override { if (e.mods.isPopupMenu()) { if (onRight) onRight(); return; } mio = true; if (onAprieta) onAprieta (true); } void mouseUp (const juce::MouseEvent&) override { if (mio && onAprieta) onAprieta (false); mio = false; } void tick (bool puesto, double t) { const float m = puesto ? 1.0f : 0.0f, k = brillo + (m - brillo) * 0.22f; const float q = std::abs (m - k) < 0.01f ? m : k; if (q != brillo || q > 0) { brillo = q; fase = (float) t; repaint(); } } std::function<void (bool)> onAprieta; std::function<void()> onRight; float brillo = 0;
-private:
-    Fonts& fonts; juce::String text; float fase = 0; bool mio = false;
+    Fonts& fonts; EchoProcessor& proc; int cual; juce::String text; float va = -1;
 };
 class Pop : public juce::Component                                                 // menu flotante hecho de piezas
 {

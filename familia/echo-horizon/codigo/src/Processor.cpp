@@ -1,97 +1,56 @@
 #include "Processor.h"
 #include "Editor.h"
-using namespace eco;
+using namespace eco; using P = EchoProcessor;
 
-const char* const eco::grupos[4] = { "Voz", "Sintes", "Ambientes", "Efecto" }; const float eco::notas[6] = { 0.25f, 0.5f, 0.75f, 1, 1.5f, 2 };
-const std::vector<Espec>& eco::especs()
+static constexpr int kNotas = 9; static const char* const notas[kNotas] = { "1/16", "1/8 T", "1/8", "1/4 T", "1/8 .", "1/4", "1/4 .", "1/2", "1 bar" }; static const double tiempos[kNotas] = { 0.25, 1 / 3.0, 0.5, 2 / 3.0, 0.75, 1, 1.5, 2, 4 };
+struct Espec { const char *id, *nombre, *corto; };
+static const Espec espec[P::kParams] = { { "mezcla", "Reverb Mix", "Mix" }, { "size", "Reverb Size", "Size" }, { "cola", "Reverb Decay", "Decay" }, { "predelay", "Reverb Pre-Delay", "Pre-Delay" }, { "brillo", "Reverb Tone", "Tone" }, { "rwarm", "Reverb Warmth", "Warmth" }, { "eco", "Delay Mix", "Mix" }, { "time", "Delay Time", "Time" }, { "feedback", "Delay Feedback", "Feedback" }, { "dtone", "Delay Tone", "Tone" }, { "dwarm", "Delay Warmth", "Warmth" }, { "width", "Delay Width", "Width" }, { "sidechain", "Duck", "Duck" }, { "volumen", "Volume", "Volume" }, { "ms", "Delay Time Free", "Time" }, { "sync", "Delay Sync", "Sync" }, { "reverbon", "Reverb On", "Reverb" }, { "delayon", "Delay On", "Delay" }, { "soloreverb", "Wet Only", "Wet Only" }, { "otrapista", "Duck From Other Track", "Other" } };
+const char* P::nombre (int p) { return espec[p].corto; }
+juce::String P::valor (int p, float v)
 {
-    static const std::vector<Espec> s { { "mezcla", "Dry / Wet", 0, 1, 0.35f, {} }, { "cola", "Cola", 0.3f, 12, 2.4f, {} }, { "brillo", "Brillo", 0, 1, 0.6f, {} }, { "coro", "Coro", 0, 1, 0.45f, {} }, { "eco", "Eco", 0, 1, 0.15f, {} }, { "octava", "Octava", 0, 1, 0.1f, {} }, { "sidechain", "Sidechain", 0, 1, 0.5f, {} }, { "volumen", "Volumen", 0, 1, 0.7f, {} },
-        { "tipo", "Tipo", 0, 4, 0, { "Placa", "Estadio", U8 ("Sueño"), "Casete", "Infinito" } }, { "sidechainon", "Sidechain prendido", 0, 1, 1, {}, true }, { "otrapista", "Sidechain de otra pista", 0, 1, 0, {}, true }, { "regreso", "Sidechain regreso", 0, 2, 1, { U8 ("Rápido"), "Suave", "Lento" } }, { "notaeco", "Tiempo del eco", 0, 5, 2, { "1/16", "1/8", "1/8 con puntillo", "1/4", "1/4 con puntillo", "1/2" } }, { "soloreverb", "Solo la reverb", 0, 1, 0, {}, true }, { "florecer", "Florecer", 0, 1, 0, {}, true }, { "congelar", "Congelar", 0, 1, 0, {}, true } };
-    return s;
+    const int n = juce::roundToInt (v * 100); switch (p) { case Decay: return v < 9.95f ? juce::String (v, 1) + " s" : juce::String (juce::roundToInt (v)) + " s"; case Pre: return juce::String (juce::roundToInt (v)) + " ms"; case Ms: return juce::String (juce::roundToInt (v)) + " ms"; case Time: return notas[juce::jlimit (0, kNotas - 1, juce::roundToInt (v))]; case RTone: case DTone: return n == 50 ? juce::String ("0") : (n > 50 ? "+" : U8 ("−")) + juce::String (std::abs (n - 50) * 2); case Duck: case RMix: case DMix: return n == 0 ? juce::String ("off") : juce::String (n) + " %"; case Sync: case ROn: case DOn: case WetOnly: case Other: return v > 0.5f ? "On" : "Off"; default: return juce::String (n) + " %"; }
 }
-juce::String eco::valor (int p, float v)
+static juce::AudioProcessorValueTreeState::ParameterLayout crea()
 {
-    const auto& e = especs()[(size_t) p]; if (p == Cola) return v < 9.95f ? juce::String (v, 1) + " s" : juce::String (juce::roundToInt (v)) + " s"; if (p == Mezcla) { const int q = juce::roundToInt (v * 100); return q == 0 ? juce::String ("dry") : juce::String (q) + " % wet"; } if (e.si) return v > 0.5f ? U8 ("Sí") : juce::String ("No"); if (! e.opciones.isEmpty()) return e.opciones[juce::jlimit (0, e.opciones.size() - 1, juce::roundToInt (v))]; return juce::String (juce::roundToInt (v * 100)) + " %";
+    using R = juce::NormalisableRange<float>; juce::AudioProcessorValueTreeState::ParameterLayout l; auto id = [] (int p) { return juce::ParameterID { espec[p].id, 1 }; }; auto pon = [&] (int p, R r, float d) { l.add (std::make_unique<juce::AudioParameterFloat> (id (p), espec[p].nombre, r, d, juce::AudioParameterFloatAttributes().withStringFromValueFunction ([p] (float v, int) { return P::valor (p, v); }))); }; auto sk = [] (float a, float b, float c) { R r (a, b); r.setSkewForCentre (c); return r; }; auto on = [&] (int p, bool d) { l.add (std::make_unique<juce::AudioParameterBool> (id (p), espec[p].nombre, d)); };
+    pon (P::RMix, R (0, 1), 0.28f); pon (P::Size, R (0, 1), 0.42f); pon (P::Decay, sk (0.3f, 12, 2.5f), 1.8f); pon (P::Pre, sk (0, 200, 50), 35); pon (P::RTone, R (0, 1), 0.5f); pon (P::RWarm, R (0, 1), 0.35f); pon (P::DMix, R (0, 1), 0.16f); { juce::StringArray n; for (auto* q : notas) n.add (q); l.add (std::make_unique<juce::AudioParameterChoice> (id (P::Time), espec[P::Time].nombre, n, 5)); } pon (P::Feed, R (0, 1), 0.28f); pon (P::DTone, R (0, 1), 0.5f); pon (P::DWarm, R (0, 1), 0.55f); pon (P::Width, R (0, 1), 0.5f); pon (P::Duck, R (0, 1), 0.55f); pon (P::Volume, R (0, 1), 0.7f); pon (P::Ms, sk (20, 2000, 350), 350); on (P::Sync, true); on (P::ROn, true); on (P::DOn, true); on (P::WetOnly, false); on (P::Other, false); return l;
 }
-const std::vector<Preset>& eco::presets()
+P::EchoProcessor() : AudioProcessor (BusesProperties().withInput ("Entrada", juce::AudioChannelSet::stereo(), true).withInput ("Sidechain", juce::AudioChannelSet::stereo(), true).withOutput ("Salida", juce::AudioChannelSet::stereo(), true)), apvts (*this, nullptr, "ECHOHORIZON", crea())
 {
-    //                                                                                  tipo      mez   cola  bri   coro  eco   oct   lado  on reg nota
-    static const std::vector<Preset> l {
-    { 0, "Cuarto azul",      "cerquita, casi seca",                  PLACA,    0.22f, 1.2f, 0.52f, 0.30f, 0.00f, 0.00f, 0.30f, 1, 1, 2 },
-    { 0, "Plata",            "placa clásica de pop",                 PLACA,    0.34f, 2.2f, 0.68f, 0.35f, 0.06f, 0.00f, 0.45f, 1, 1, 1 },
-    { 0, "Neón rosa",        "synthpop de noche, brilla atrás",      ESTADIO,  0.42f, 2.8f, 0.72f, 0.70f, 0.22f, 0.12f, 0.55f, 1, 1, 2 },
-    { 0, "Coro de espejos",  "ancha y con coro ochentero",           ESTADIO,  0.44f, 2.0f, 0.64f, 1.00f, 0.10f, 0.08f, 0.40f, 1, 1, 1 },
-    { 0, "Susurro",          "aire sin tapar la letra",              PLACA,    0.30f, 1.8f, 0.86f, 0.45f, 0.00f, 0.14f, 0.72f, 1, 1, 2 },
-    { 0, "Puente",           "soñadora, para la parte alta",         SUENO,    0.55f, 4.2f, 0.62f, 0.55f, 0.30f, 0.28f, 0.62f, 1, 1, 2 },
-    { 0, "Confesión",        "tibia y grabada en cinta",             CASETE,   0.36f, 1.7f, 0.42f, 0.35f, 0.18f, 0.00f, 0.45f, 1, 1, 3 },
-    { 0, "Última palabra",   "se queda atrás y contesta el eco",     PLACA,    0.42f, 2.4f, 0.58f, 0.40f, 0.70f, 0.06f, 0.88f, 1, 1, 3 },
-    { 0, "Estribillo",       "grande, pero la voz va al frente",     ESTADIO,  0.48f, 3.4f, 0.70f, 0.60f, 0.16f, 0.20f, 0.78f, 1, 0, 1 },
-    { 0, "Lejanía",          "la voz cantando desde el horizonte",   SUENO,    0.82f, 5.5f, 0.48f, 0.60f, 0.24f, 0.22f, 0.30f, 1, 2, 4 },
-    { 1, "Medianoche",       "sinte con eco a tempo",                PLACA,    0.46f, 3.4f, 0.64f, 0.75f, 0.55f, 0.20f, 0.30f, 0, 1, 2 },
-    { 1, "Ochentas",         "ancho, brillante y con coro",          ESTADIO,  0.44f, 2.4f, 0.78f, 0.95f, 0.12f, 0.10f, 0.40f, 0, 1, 1 },
-    { 1, "Algodón",          "colchón suave para acordes",           SUENO,    0.58f, 5.0f, 0.46f, 0.80f, 0.00f, 0.26f, 0.35f, 0, 2, 2 },
-    { 1, "Arpegio flotante", "cada nota deja su estela",             SUENO,    0.50f, 3.2f, 0.72f, 0.50f, 0.62f, 0.32f, 0.35f, 0, 1, 2 },
-    { 1, "Cristal tibio",    "agudos que se quedan arriba",          SUENO,    0.48f, 3.8f, 0.92f, 0.45f, 0.18f, 0.55f, 0.40f, 0, 1, 2 },
-    { 1, "Teclas viejas",    "piano eléctrico en cinta",             CASETE,   0.40f, 2.0f, 0.50f, 0.60f, 0.24f, 0.00f, 0.30f, 0, 1, 1 },
-    { 1, "Lead dorado",      "abre un solo sin ensuciarlo",          PLACA,    0.36f, 2.6f, 0.74f, 0.45f, 0.46f, 0.08f, 0.60f, 1, 0, 2 },
-    { 1, "Bajo el agua",     "oscuro y hondo",                       INFINITO, 0.62f, 4.8f, 0.14f, 0.90f, 0.10f, 0.00f, 0.30f, 0, 2, 3 },
-    { 1, "Stab de club",     "corto y gordo, con hueco",             ESTADIO,  0.46f, 1.3f, 0.66f, 0.50f, 0.34f, 0.00f, 0.70f, 1, 0, 2 },
-    { 1, "Brasa",            "cálido para bajos y pads",             CASETE,   0.42f, 3.0f, 0.34f, 0.70f, 0.00f, 0.10f, 0.30f, 0, 1, 1 },
-    { 2, "Infinito",         "enorme, para sostener acordes",        INFINITO, 0.76f, 8.0f, 0.56f, 0.80f, 0.00f, 0.34f, 0.20f, 0, 2, 3 },
-    { 2, "Amanecer",         "abre poco a poco hacia arriba",        SUENO,    0.72f, 7.0f, 0.70f, 0.60f, 0.12f, 0.70f, 0.30f, 0, 2, 4 },
-    { 2, "Niebla",           "gris, suave, sin agudos",              INFINITO, 0.80f, 6.5f, 0.18f, 0.70f, 0.00f, 0.08f, 0.20f, 0, 2, 3 },
-    { 2, "Mar adentro",      "se mece despacio",                     INFINITO, 0.68f, 6.0f, 0.44f, 1.00f, 0.20f, 0.18f, 0.30f, 0, 2, 5 },
-    { 2, "Planetario",       "estrellitas sobre un fondo oscuro",    INFINITO, 0.70f, 9.0f, 0.40f, 0.50f, 0.26f, 0.80f, 0.20f, 0, 2, 2 },
-    { 2, "Desierto",         "seco adelante, enorme atrás",          INFINITO, 0.44f, 9.5f, 0.50f, 0.40f, 0.30f, 0.12f, 0.66f, 1, 2, 4 },
-    { 2, "Catedral",         "piedra alta y luz",                    ESTADIO,  0.62f, 6.2f, 0.60f, 0.30f, 0.00f, 0.16f, 0.20f, 0, 2, 3 },
-    { 2, "Sueño lúcido",     "octavas y eco que se deshacen",        SUENO,    0.74f, 6.4f, 0.60f, 0.75f, 0.50f, 0.60f, 0.35f, 0, 2, 4 },
-    { 2, "Película vieja",   "ambiente gastado de cinta",            CASETE,   0.74f, 6.0f, 0.46f, 0.85f, 0.14f, 0.20f, 0.20f, 0, 2, 4 },
-    { 2, "Eterno",           "doce segundos de cola",                INFINITO, 0.84f, 12.f, 0.58f, 0.65f, 0.00f, 0.45f, 0.20f, 0, 2, 3 },
-    { 3, "Bombeo",           "respira a tempo con el kick",          ESTADIO,  0.66f, 5.0f, 0.74f, 0.80f, 0.10f, 0.30f, 0.90f, 1, 0, 1 },
-    { 3, "Eco perdido",      "más eco que reverb",                   CASETE,   0.50f, 1.0f, 0.52f, 0.40f, 1.00f, 0.00f, 0.55f, 1, 1, 4 },
-    { 3, "Casete derretido", "la cinta ya no aguanta",               CASETE,   0.70f, 3.4f, 0.60f, 1.00f, 0.44f, 0.24f, 0.30f, 0, 1, 2 },
-    { 3, "Vuelo",            "todo sube una octava",                 SUENO,    0.66f, 4.6f, 0.84f, 0.40f, 0.16f, 1.00f, 0.50f, 1, 1, 1 },
-    { 3, "Fantasma",         "solo el rastro de la voz",             INFINITO, 0.94f, 3.6f, 0.38f, 0.90f, 0.20f, 0.30f, 0.20f, 0, 1, 2 },
-    { 3, "Satélite",         "rebota rapidito y se va",              PLACA,    0.48f, 1.6f, 0.80f, 0.60f, 0.90f, 0.22f, 0.50f, 1, 0, 0 },
-    { 3, "Marea",            "inunda cuando te callas",              INFINITO, 0.78f, 8.5f, 0.54f, 0.70f, 0.24f, 0.30f, 1.00f, 1, 2, 3 },
-    { 3, "Túnel",            "oscuro, con eco que persigue",         ESTADIO,  0.64f, 3.2f, 0.10f, 0.50f, 0.72f, 0.00f, 0.40f, 1, 1, 1 },
-    { 3, "Láser rosa",       "brillo al tope para subidas",          ESTADIO,  0.72f, 6.8f, 1.00f, 0.90f, 0.34f, 0.76f, 0.40f, 0, 1, 0 },
-    { 3, "Caída libre",      "húmedo total, para cortes",            SUENO,    1.00f, 5.8f, 0.56f, 1.00f, 0.40f, 0.40f, 0.20f, 0, 2, 2 } };
-    return l;
+    for (int i = 0; i < kParams; ++i) { crudo[(size_t) i] = apvts.getRawParameterValue (espec[i].id); prm[(size_t) i] = apvts.getParameter (espec[i].id); } const auto t = juce::StringArray::fromTokens (ajustes().getChildFile ("midi2.txt").loadFileAsString(), " ", ""); for (int i = 0; i < kCC; ++i) { cc[(size_t) i] = t.size() == kCC ? juce::jlimit (-1, 127, t[i].getIntValue()) : i == Volume ? 7 : 21 + i; base[(size_t) i] = cc[(size_t) i].load(); directo[(size_t) i] = false; } for (int i = 0; i < (int) presets().size(); ++i) if (U8 (presets()[(size_t) i].nombre) == U8 ("Lista para cantar")) aplica (i);
+    oido.llega = [this] (int x, int y, int z) { deReaper (x, y, z); }; oido.cada = [this] { const int l = aprende, c = porPista; if (l < 0) porPista = -1; else if (c >= 0 && juce::Time::getMillisecondCounter() - porPistaMs > 300) { porPista = -1; aprendio (l, c, false); } };
 }
-static juce::AudioProcessorValueTreeState::ParameterLayout losParametros()
-{
-    juce::AudioProcessorValueTreeState::ParameterLayout o; for (int p = 0; p < kParams; ++p) { const auto& e = especs()[(size_t) p]; const juce::ParameterID id { e.id, 1 }; if (e.si) o.add (std::make_unique<juce::AudioParameterBool> (id, e.nombre, e.def > 0.5f)); else if (! e.opciones.isEmpty()) o.add (std::make_unique<juce::AudioParameterChoice> (id, U8 (e.nombre), e.opciones, (int) e.def)); else { juce::NormalisableRange<float> r (e.lo, e.hi); if (p == Cola) r.setSkewForCentre (3); o.add (std::make_unique<juce::AudioParameterFloat> (id, U8 (e.nombre), r, e.def, juce::AudioParameterFloatAttributes().withStringFromValueFunction ([p] (float v, int) { return valor (p, v); }).withValueFromStringFunction ([p] (const juce::String& t) { return t.getFloatValue() * (p == Cola ? 1.0f : 0.01f); }))); } } return o;
-}
-EchoProcessor::EchoProcessor() : AudioProcessor (BusesProperties().withInput ("Entrada", juce::AudioChannelSet::stereo(), true).withInput ("Sidechain", juce::AudioChannelSet::stereo(), true).withOutput ("Salida", juce::AudioChannelSet::stereo(), true)), apvts (*this, nullptr, "ECHOHORIZON", losParametros())
-{
-    for (int p = 0; p < kParams; ++p) { crudo[(size_t) p] = apvts.getRawParameterValue (especs()[(size_t) p].id); prm[(size_t) p] = apvts.getParameter (especs()[(size_t) p].id); } for (auto& l : llego) l = -1; midiInicial(); if (const auto f = ajustesDir().getChildFile ("midi.txt"); f.existsAsFile()) mapaDe (f.loadFileAsString()); aplica (1); startTimerHz (40);
-}
-//==== presets =================================================================
-void EchoProcessor::aplica (int i) { const auto& q = presets()[(size_t) juce::jlimit (0, (int) presets().size() - 1, i)]; const float v[] = { q.mezcla, q.cola, q.brillo, q.coro, q.eco, q.octava, q.lado }; for (int p = 0; p < kPerillas; ++p) pon (p, v[p]); pon (TipoP, (float) q.tipo); pon (LadoOn, (float) q.ladoOn); pon (Regreso, (float) q.regreso); pon (NotaEco, (float) q.nota); presetNombre = U8 (q.nombre); }        // ni el volumen ni a quien escucha el sidechain se tocan
-static const int guardables[] = { Mezcla, Cola, Brillo, Coro, Eco, OctavaP, Lado, TipoP, LadoOn, Regreso, NotaEco };
-bool EchoProcessor::guarda (const juce::File& f) { juce::XmlElement x ("horizonte"); x.setAttribute ("version", 1); for (int p : guardables) x.setAttribute (especs()[(size_t) p].id, (double) dame (p)); f.getParentDirectory().createDirectory(); if (! x.writeTo (f)) return false; presetNombre = f.getFileNameWithoutExtension(); return true; }
-bool EchoProcessor::abre (const juce::File& f) { auto x = juce::parseXML (f); if (x == nullptr || ! x->hasTagName ("horizonte")) return false; for (int p : guardables) { const auto& e = especs()[(size_t) p]; const auto v = (float) x->getDoubleAttribute (e.id, e.def); pon (p, std::isfinite (v) ? juce::jlimit (e.lo, e.hi, v) : e.def); } presetNombre = f.getFileNameWithoutExtension(); return true; }
-void EchoProcessor::getStateInformation (juce::MemoryBlock& out) { auto t = apvts.copyState(); t.setProperty ("version", 1, nullptr); t.setProperty ("preset", presetNombre, nullptr); t.setProperty ("cc", mapaTexto(), nullptr); juce::MemoryOutputStream o (out, false); t.writeToStream (o); }
-void EchoProcessor::setStateInformation (const void* d, int n) { if (d == nullptr || n <= 0) return; auto t = juce::ValueTree::readFromData (d, (size_t) n); if (! t.isValid() || ! t.hasType (apvts.state.getType())) return; presetNombre = t["preset"].toString(); if (t.hasProperty ("cc")) mapaDe (t["cc"].toString()); apvts.replaceState (t); }
 //==== MIDI ====================================================================
-static const char* const destinos[kDestinos] = { "mezcla", "cola", "brillo", "coro", "eco", "octava", "sidechain", "volumen", "florecer", "congelar", "sidechainon" };
-int EchoProcessor::paramDe (int d) { return d < kPerillas ? d : d == dVolumen ? Volumen : d == dFlorecer ? FlorecerP : d == dCongelar ? CongelarP : LadoOn; }
-void EchoProcessor::midiInicial() { for (auto& c : mapa) c = -1; for (int i = 0; i < kPerillas; ++i) { mapa[(size_t) (21 + i)] = i; mapa[(size_t) (70 + i)] = i; } mapa[7] = dVolumen; mapa[1] = Mezcla; mapa[64] = dFlorecer; }
-juce::String EchoProcessor::mapaTexto() const { juce::StringArray l; for (int c = 0; c < 128; ++c) if (const int d = mapa[(size_t) c]; juce::isPositiveAndBelow (d, (int) kDestinos)) l.add (juce::String (c) + "=" + destinos[d]); return l.joinIntoString (" "); }
-void EchoProcessor::mapaDe (const juce::String& t) { for (auto& c : mapa) c = -1; for (auto& q : juce::StringArray::fromTokens (t, " \r\n", "")) { const int c = q.upToFirstOccurrenceOf ("=", false, false).getIntValue(); const auto id = q.fromFirstOccurrenceOf ("=", false, false); if (juce::isPositiveAndBelow (c, 128)) for (int d = 0; d < kDestinos; ++d) if (id == destinos[d]) mapa[(size_t) c] = d; } }
-void EchoProcessor::guardaMidi() { ajustesDir().createDirectory(); ajustesDir().getChildFile ("midi.txt").replaceWithText (mapaTexto()); }
-void EchoProcessor::timerCallback() { for (int d = 0; d < kDestinos; ++d) if (const int v = llego[(size_t) d].exchange (-1); v >= 0) param (paramDe (d))->setValueNotifyingHost (d >= dFlorecer ? (v > 63 ? 1.0f : 0.0f) : (float) v / 127); }
-//==== audio ===================================================================
-bool EchoProcessor::isBusesLayoutSupported (const BusesLayout& l) const { const auto m = juce::AudioChannelSet::mono(), s = juce::AudioChannelSet::stereo(); const auto in = l.getMainInputChannelSet(), out = l.getMainOutputChannelSet(); if (! ((in == m || in == s) && (out == s || (out == m && in == m)))) return false; if (l.inputBuses.size() > 1) { const auto k = l.getChannelSet (true, 1); return k.isDisabled() || k == m || k == s; } return true; }
-void EchoProcessor::prepareToPlay (double sr, int n) { motor.prepara (sr); const auto t = (size_t) std::max (n, 4096); a.assign (t, 0); b = a; k1 = a; k2 = a; }
-void EchoProcessor::processBlock (juce::AudioBuffer<float>& buf, juce::MidiBuffer& midi)
+static int codigo (int a, int b) { return (a & 0xf0) == 0xb0 && b < 120 && (b < 98 || b > 101) ? b : -1; }
+void P::aprendio (int l, int c, bool d) { for (int i = 0; i < kCC; ++i) if (cc[(size_t) i] == c) { cc[(size_t) i] = -1; if (! d) base[(size_t) i] = -1; } cc[(size_t) l] = c; directo[(size_t) l] = d; if (! d) base[(size_t) l] = c; aprende = -1; }
+void P::mueve (int c, float v, bool d) { for (int i = 0; i < kCC; ++i) if (cc[(size_t) i] == c && directo[(size_t) i] == d) param (detras (i))->setValueNotifyingHost (v); }
+void P::deReaper (int x, int y, int z) { const int k = codigo (x, y); if (k < 0) return; if (const int l = aprende; l >= 0) aprendio (l, k, true); mueve (k, (float) z / 127.0f, true); }
+void P::guardaCC() { juce::StringArray l; for (auto& c : base) l.add (juce::String (c.load())); ajustes().createDirectory(); ajustes().getChildFile ("midi2.txt").replaceWithText (l.joinIntoString (" ")); }
+//==== presets y proyecto ======================================================
+void P::aplica (int i)
 {
-    juce::ScopedNoDenormals nd; const int n = buf.getNumSamples(); if (n == 0 || buf.getNumChannels() == 0) return; ultimoBloque = juce::Time::getMillisecondCounter(); if (auto* ph = getPlayHead()) if (auto p = ph->getPosition()) if (auto t = p->getBpm(); t.hasValue() && *t > 1) bpm = *t;
-    for (const auto m : midi) { const auto x = m.getMessage(); if (! x.isController() || x.getControllerNumber() >= 120) continue; ++cuentaMidi; const int c = x.getControllerNumber(); if (const int d = aprende.load(); d >= 0 && ! usado[(size_t) c]) { olvida (d); mapa[(size_t) c] = d; usado[(size_t) c] = true; aprende = -1; aprendido = d; } if (const int d = mapa[(size_t) c]; juce::isPositiveAndBelow (d, (int) kDestinos)) llego[(size_t) d] = x.getControllerValue(); } midi.clear();
-    Ajustes q; q.mezcla = dame (Mezcla); q.cola = dame (Cola); q.brillo = dame (Brillo); q.coro = dame (Coro); q.eco = dame (Eco); q.octava = dame (OctavaP); q.lado = dame (Lado); const float v = dame (Volumen); q.volumen = v * v * 2.0408163f; q.tipo = entero (TipoP); q.ladoOn = si (LadoOn); q.otraPista = si (OtraPista); q.regreso = entero (Regreso); q.notaEco = notas[(size_t) juce::jlimit (0, 5, entero (NotaEco))]; q.soloReverb = si (SoloReverb); q.florecer = si (FlorecerP); q.congelar = si (CongelarP); q.bpm = bpm;
+    const auto& q = presets()[(size_t) juce::jlimit (0, (int) presets().size() - 1, i)]; toca (ROn, q.ron); toca (DOn, q.don); toca (RMix, q.rmix); toca (Size, q.tam); toca (Decay, q.cola); toca (Pre, q.pre); toca (RTone, q.rtono); toca (RWarm, q.rcal); toca (DMix, q.dmix); toca (Time, (float) q.nota); toca (Sync, 1); toca (Feed, q.rep); toca (DTone, q.dtono); toca (DWarm, q.dcal); toca (Width, q.ancho); toca (Duck, q.duck); presetNombre = U8 (q.nombre);
+}
+static bool deSonido (int p) { return p != P::Volume && p != P::WetOnly && p != P::Other; }                    // un preset no mueve ni el volumen ni como esta conectado
+bool P::guarda (const juce::File& f) { juce::XmlElement x ("horizonte"); x.setAttribute ("version", 2); for (int p = 0; p < kParams; ++p) if (deSonido (p)) x.setAttribute (espec[p].id, (double) dame (p)); f.getParentDirectory().createDirectory(); if (! x.writeTo (f)) return false; presetNombre = f.getFileNameWithoutExtension(); return true; }
+bool P::abre (const juce::File& f) { auto x = juce::parseXML (f); if (x == nullptr || ! x->hasTagName ("horizonte")) return false; for (int p = 0; p < kParams; ++p) if (deSonido (p)) { const auto& r = param (p)->getNormalisableRange(); const auto v = (float) x->getDoubleAttribute (espec[p].id, (double) param (p)->convertFrom0to1 (param (p)->getDefaultValue())); if (std::isfinite (v)) toca (p, juce::jlimit (r.start, r.end, v)); } presetNombre = f.getFileNameWithoutExtension(); return true; }
+void P::getStateInformation (juce::MemoryBlock& o) { auto t = apvts.copyState(); t.setProperty ("version", 2, nullptr); t.setProperty ("preset", presetNombre, nullptr); t.removeProperty ("cc", nullptr); { juce::StringArray l; bool hay = false; for (int i = 0; i < kCC; ++i) { hay = hay || directo[(size_t) i]; l.add (juce::String (cc[(size_t) i].load()) + (directo[(size_t) i] ? "d" : "p")); } if (hay) t.setProperty ("midi", l.joinIntoString (" "), nullptr); else t.removeProperty ("midi", nullptr); } juce::MemoryOutputStream s (o, false); t.writeToStream (s); }
+void P::setStateInformation (const void* d, int n)
+{
+    if (d == nullptr || n <= 0) return; auto t = juce::ValueTree::readFromData (d, (size_t) n); if (! t.isValid() || ! t.hasType (apvts.state.getType())) return; presetNombre = t["preset"].toString(); const bool viejo = (int) t["version"] < 2; bool sinLado = false; for (const auto& c : t) if (c["id"].toString() == "sidechainon") sinLado = (double) c["value"] < 0.5; apvts.replaceState (t); if (viejo) { if (sinLado) toca (Duck, 0); }          // proyectos hechos con la version 1
+    auto l = juce::StringArray::fromTokens (t["midi"].toString(), " ", ""); for (int i = 0; i < kCC; ++i) { directo[(size_t) i] = l.size() == kCC && l[i].endsWithChar ('d'); cc[(size_t) i] = directo[(size_t) i] ? juce::jlimit (-1, 127, l[i].getIntValue()) : l.size() == kCC && l[i].getIntValue() < 0 ? -1 : base[(size_t) i].load(); }
+}
+//==== audio ===================================================================
+bool P::isBusesLayoutSupported (const BusesLayout& l) const { const auto m = juce::AudioChannelSet::mono(), s = juce::AudioChannelSet::stereo(); const auto in = l.getMainInputChannelSet(), out = l.getMainOutputChannelSet(); if (! ((in == m || in == s) && (out == s || (out == m && in == m)))) return false; if (l.inputBuses.size() > 1) { const auto k = l.getChannelSet (true, 1); return k.isDisabled() || k == m || k == s; } return true; }
+double P::segundos() const { return si (Sync) ? 60 / std::max (20.0, bpm.load()) * tiempos[(size_t) juce::jlimit (0, kNotas - 1, entero (Time))] : dame (Ms) * 0.001; }
+void P::prepareToPlay (double sr, int n) { motor.prepara (sr); const auto t = (size_t) std::max (n, 4096); a.assign (t, 0); b = a; k1 = a; k2 = a; }
+void P::processBlock (juce::AudioBuffer<float>& buf, juce::MidiBuffer& midi)
+{
+    juce::ScopedNoDenormals nd; const int n = buf.getNumSamples(); if (n == 0 || buf.getNumChannels() == 0) return; ultimoBloque = juce::Time::getMillisecondCounter(); if (auto* ph = getPlayHead()) if (auto p = ph->getPosition()) if (auto t = p->getBpm(); t.hasValue() && *t > 5 && *t < 1000) bpm = *t;
+    for (const auto e : midi) { const auto m = e.getMessage(); const auto* d = m.getRawData(); if (m.getRawDataSize() < 3) continue; const int k = codigo (d[0], d[1]); if (k < 0) continue; if (const int l = aprende; l >= 0) { if (oido.vivo()) { if (porPista < 0) { porPistaMs = juce::Time::getMillisecondCounter(); porPista = k; } } else aprendio (l, k, false); } mueve (k, (float) d[2] / 127.0f, false); } midi.clear();          // si REAPER lo oye directo, gana ese camino
+    Ajustes q; q.ron = si (ROn); q.don = si (DOn); q.otraPista = si (Other); q.soloEfecto = si (WetOnly); q.rmix = dame (RMix); q.tam = dame (Size); q.cola = dame (Decay); q.pre = dame (Pre) * 0.001f; q.rtono = dame (RTone); q.rcal = dame (RWarm); q.dmix = dame (DMix); q.rep = dame (Feed); q.dtono = dame (DTone); q.dcal = dame (DWarm); q.ancho = dame (Width); q.duck = dame (Duck); q.seg = segundos(); const float v = dame (Volume); q.volumen = v * v * 2.0408163f;
     const int ins = getMainBusNumInputChannels(), outs = getMainBusNumOutputChannels(); auto* lado = getBus (true, 1); const int ck = lado != nullptr && lado->isEnabled() ? lado->getNumberOfChannels() : 0; const int k0 = ck > 0 ? getChannelIndexInProcessBlockBuffer (true, 1, 0) : 0; bool oye = false;
     for (int i = 0; i < n;) { const int m = std::min (n - i, (int) a.size()); const float *l = buf.getReadPointer (0, i), *r = ins > 1 ? buf.getReadPointer (1, i) : l; const float *kl = nullptr, *kr = nullptr; if (ck > 0 && k0 + ck <= buf.getNumChannels()) { std::copy_n (buf.getReadPointer (k0, i), m, k1.begin()); std::copy_n (buf.getReadPointer (k0 + (ck > 1 ? 1 : 0), i), m, k2.begin()); kl = k1.data(); kr = k2.data(); if (q.otraPista) oye = oye || juce::FloatVectorOperations::findMaximum (kl, m) > 1e-4f; } motor.corre (q, l, r, kl, kr, a.data(), b.data(), m); if (outs > 1) { buf.copyFrom (0, i, a.data(), m); buf.copyFrom (1, i, b.data(), m); } else for (int j = 0; j < m; ++j) buf.setSample (0, i + j, 0.5f * (a[(size_t) j] + b[(size_t) j])); i += m; } if (oye) hayOtra = true; for (int c = std::max (1, outs); c < buf.getNumChannels(); ++c) buf.clear (c, 0, n);
 }
-juce::AudioProcessorEditor* EchoProcessor::createEditor() { return new EchoEditor (*this); }
+juce::AudioProcessorEditor* P::createEditor() { return new EchoEditor (*this); }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new EchoProcessor(); }

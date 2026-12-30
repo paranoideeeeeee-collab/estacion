@@ -1,5 +1,5 @@
-ECHO HORIZON 1.1.0 (Windows de 64 bits)
-Reverb y eco para voz y sintes.
+ECHO HORIZON 2.0.0 (Windows de 64 bits)
+Reverb y delay cálidos, juntos o cada uno por su lado.
 
 INSTALAR
 Lo más fácil es desde Firmament. A mano:
@@ -8,43 +8,44 @@ Lo más fácil es desde Firmament. A mano:
 2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: va al final de la pista, después del autotune.
 No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
 
-LO PRINCIPAL
-- Dry / Wet: cuánto de tu sonido y cuánto de ambiente. Es lo primero que vas a mover.
-- Cola: qué tanto dura. Brillo: qué tan clara es.
-- Coro: la hace ancha y ochentera. Eco: repeticiones a tempo que van de lado a lado.
-- Octava: el ambiente sube una octava, como un coro lejano.
+DOS LADOS
+Reverb y Delay tienen su propio apagador. Úsalos juntos, o apaga uno y te queda solo el otro.
 
-LOS CINCO TIPOS
-Placa: clásica de pop. Estadio: grande y brillante. Sueño: entra suave y flota.
-Casete: tibia y con cinta. Infinito: enorme, para sostener acordes.
+REVERB
+- Mix: cuánta. Hasta la mitad tu voz se queda completa; al tope queda solo el efecto.
+- Size: el tamaño del lugar, de un cuartito a un espacio enorme.
+- Decay: cuánto tarda en apagarse.
+- Pre-Delay: cuánto espera antes de entrar. Con 30 a 60 ms la letra se entiende mejor.
+- Tone: oscura o brillante. Warmth: la entibia, como si pasara por cinta.
 
-SIDECHAIN
-Agacha el ambiente mientras cantas y lo deja crecer cuando te callas. La perilla dice cuánto.
-La flechita abre sus opciones:
-- Tu voz: se agacha con lo mismo que entra al plugin.
-- Otra pista: se agacha con un kick o con lo que quieras. En REAPER:
+DELAY
+- Mix: cuánto. Time: cada cuánto repite. Con Sync va al tempo; sin Sync, en milisegundos.
+- Feedback: cuántas veces repite. Al tope no se dispara.
+- Tone: oscuro o brillante. Warmth: cinta. Cada repetición sale más suave y más oscura.
+- Width: de repetir al centro a brincar de lado a lado.
+
+EN MEDIO
+- Duck: baja el efecto mientras cantas y lo deja salir cuando te callas. Con clic derecho puedes
+  hacer que baje con otra pista, por ejemplo un kick. En REAPER:
   1. La pista donde está Echo Horizon necesita 4 canales (botón Route, "Track channels").
   2. En la pista del kick, crea un envío hacia ella y en los canales de destino pon 3/4.
-- Qué tan rápido regresa: rápido, medio o lento.
-- Solo la reverb: para cuando la usas en un envío.
-
-FLORECER Y CONGELAR
-- Florecer: mantenlo apretado en la última palabra y la reverb se abre. Suéltalo y regresa solo.
-- Congelar: atrapa lo que está sonando y lo deja ahí. Encima puedes seguir tocando.
-Los dos se pueden automatizar.
+- Wet: deja solo el efecto, para cuando lo usas en un envío.
 
 PRESETS
-40 en Voz, Sintes, Ambientes y Efecto. Los tuyos se guardan en Documentos\Echo Horizon\Presets.
+32 en tres grupos: Reverb, Delay y Juntos. Los de Reverb apagan el delay y los de Delay apagan la reverb.
+Los tuyos se guardan en Documentos\Echo Horizon\Presets.
 
 Doble clic en una perilla la regresa a su valor inicial. El botón del medio círculo cambia a modo oscuro.
 La ventana se agranda desde la esquina.
 
 CONTROLADOR
-- Ya vienen conectadas las perillas CC 21 a 27 y 70 a 76. La rueda de modulación mueve Dry / Wet
-  y el pedal hace Florecer.
-- MIDI > "Conectar mis 7 perillas": mueves una por una y listo.
-- Clic derecho en cualquier perilla para conectarla suelta.
-En REAPER, manda el MIDI de tu controlador a la pista donde está el efecto.
+Clic derecho en una perilla, MIDI Learn, y mueves la de tu controlador.
+Ya vienen conectadas las CC 21 a 33.
+
+SI VIENES DE LA VERSIÓN 1
+Tus proyectos abren y conservan la mezcla, la cola, el brillo, el eco y el volumen. Ya no están los tipos,
+el coro, la octava, Florecer ni Congelar, así que pueden sonar distinto. Si tienes una canción a medias
+con la versión 1, congela o renderiza esa pista antes de actualizar.
 
 LICENCIA
 El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).
