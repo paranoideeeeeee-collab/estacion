@@ -11,7 +11,7 @@ Conserva las huellas de versiones viejas, para reconocer lo que cada quien tiene
 import hashlib, io, json, pathlib, re, shutil, struct, sys, zipfile
 sha = lambda b: hashlib.sha256(b).hexdigest(); args = sys.argv[1:]; repo = pathlib.Path(__file__).resolve().parent.parent
 if '--repo' in args: i = args.index('--repo'); repo = pathlib.Path(args[i + 1]); del args[i:i + 2]
-RETIRADOS = ('tape-twilight',)                                                    # ya no son de la familia: se borran del repositorio al subir
+RETIRADOS = {'tape-twilight': 'Tape Twilight', 'glitch-moon': 'Glitch Moon', 'medano': 'Medano'}                                                    # ya no son de la familia: se borran del repositorio al subir
 cat = repo / 'catalogo.json'; c = json.loads(cat.read_text('utf8')) if cat.exists() else {'formato': 1, 'estacion': {}, 'plugins': []}; antes = {p['id']: p for p in c['plugins']}
 def dll(z, nombre):
     l = [n for n in z.namelist() if re.search(r'(^|/)' + re.escape(f'{nombre}.vst3/Contents/x86_64-win/{nombre}.vst3') + '$', n)]
@@ -64,4 +64,4 @@ for f in fichas:
         p['ventana'] = dict(p['ventana'])
         for (n, b), (k, h) in zip(vista, (('imagen', 'sha256'), ('vivo', 'sha256vivo'))): s = f'pantallas/{i}-{n}'; (repo / s).write_bytes(b); p['ventana'] |= {k: s, h: sha(b)}
     plugins.append(p)
-c['plugins'] = plugins; c['estacion'] = {}; cat.write_text(json.dumps(c, ensure_ascii=False, indent=1) + '\n', 'utf8'); print('catalogo:', ', '.join(f"{p['nombre']} {p['version']}" for p in plugins))
+c['plugins'] = plugins; c['retirados'] = [{'id': i, 'nombre': n, 'titulo': n} for i, n in RETIRADOS.items()]; c['estacion'] = {}; cat.write_text(json.dumps(c, ensure_ascii=False, indent=1) + '\n', 'utf8'); print('catalogo:', ', '.join(f"{p['nombre']} {p['version']}" for p in plugins))

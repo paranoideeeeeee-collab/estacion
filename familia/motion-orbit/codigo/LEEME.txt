@@ -1,0 +1,53 @@
+MOTION ORBIT 1.0.0 (Windows de 64 bits)
+Todo el movimiento en uno: junta LFO Meridian, Pulse Equinox y Pan Eclipse. Hace que tu sonido se vaya y vuelva, bombee
+o se corte, y tú eliges qué se mueve.
+
+INSTALAR
+Lo más fácil es desde Firmament. A mano:
+1. Copia la carpeta "Motion Orbit.vst3" completa a:
+   C:\Program Files\Common Files\VST3
+2. Vuelve a buscar plugins en tu DAW. Es un EFECTO: ponlo en la pista que quieras mover.
+No está firmado: si Windows avisa, "Más información" y luego "Ejecutar de todas formas".
+Los otros tres siguen funcionando igual: los proyectos donde ya los usaste no cambian.
+
+CÓMO SE MUEVE
+- Wave: una onda que sube y baja. Eliges una de cinco formas. La pantalla se puede agarrar con el ratón para moverla tú.
+- Pump: cada cuadrito prendido es un golpe. Ahí el sonido se agacha y vuelve, como con un sidechain.
+- Chop: cada cuadrito prendido es donde sí suena.
+- Free o Tempo: libre, o pegado a tu proyecto.
+Los 16 cuadritos se prenden con clic; si arrastras, pintas varios.
+
+PRIMERA FILA: EL MOVIMIENTO
+- Rate: qué tan rápido. En Wave es lo que dura una vuelta; en Pump y Chop, lo que dura cada cuadrito.
+- Depth: qué tanto mueve todo. En cero, tu sonido queda intacto.
+- Length: cuánto tarda en volver (Pump) o cuánto dura cada pedacito (Chop). En Wave se llama Width: qué tanto tiempo
+  pasa arriba.
+- Curve: de seco a suavecito.
+- Swing: una larga y una corta.
+
+SEGUNDA FILA: LO QUE SE MUEVE
+- Volume: el volumen.
+- Filter: a la derecha se come los agudos; a la izquierda, los graves.
+- Pitch: el tono. En Wave sube y baja, en Pump cae con cada golpe y en Chop un cuadrito sube y el otro baja.
+- Pan: de un lado al otro. En Pump y Chop, cada cuadrito prendido brinca al lado contrario.
+- Space: la distancia. El sonido se aleja en un cuarto grande y regresa. Con Pan arriba, da la vuelta a tu alrededor.
+Clic derecho en Pan > Graves al centro: lo que está abajo de 120 Hz no se mueve. Bueno para bajos y mezclas completas.
+Doble clic en una perilla la regresa a su valor inicial.
+
+PRESETS Y DADO
+100 presets: los de LFO Meridian, los de Pulse Equinox y diez que usan todo junto. El dado inventa uno y la flecha de al
+lado regresa el anterior. Los tuyos se guardan en Documentos\Motion Orbit\Presets.
+
+CONTROLADOR
+Clic derecho en una perilla > MIDI Learn, y mueve la tuya. En REAPER funciona en cualquier pista. Si la pista recibe
+MIDI, los CC 21 a 30 mueven las diez sin hacer nada.
+Si no lo detecta: en REAPER, Preferences > MIDI Inputs, clic derecho en tu controlador y prende Enable input.
+
+RETRASO
+Con Pitch en off no hay. Con Pitch hay un poquito, entre 3 y 46 milésimas de segundo.
+
+LA VENTANA
+El botón del medio círculo cambia a modo oscuro. Se agranda desde la esquina.
+
+LICENCIA
+El código es GPLv3 porque usa la versión abierta de JUCE 7. Letra: Host Grotesk (OFL).

@@ -2,7 +2,7 @@
 
 Instala y mantiene al día una familia de plugins VST3 para Windows de 64 bits.
 
-Este es el proyecto donde se desarrollan: el código completo de los veinte plugins y de Firmament, la aplicación que los instala. En `descargas/` está la compilación de la versión actual de cada uno.
+Este es el proyecto donde se desarrollan: el código completo de los veintiún plugins y de Firmament, la aplicación que los instala. En `descargas/` está la compilación de la versión actual de cada uno.
 
 Proyecto personal de música, programado con ayuda de Claude (IA).
 
@@ -22,6 +22,7 @@ Proyecto personal de música, programado con ayuda de Claude (IA).
 | Transformar | Scale Halo | Convierte cualquier sonido en las notas de tu escala, con una perilla |
 | Transformar | Bit Dust | Bitcrusher de una sola perilla: quita agudos o baja los bits |
 | Movimiento y espacio | Echo Horizon | Reverb y eco para voz y sintes, que se agacha mientras cantas |
+| Movimiento y espacio | Motion Orbit | Onda, sidechain o cortes de 16 pasos para mover volumen, filtro, tono, paneo y espacio |
 | Movimiento y espacio | LFO Meridian | LFO libre o a tempo para volumen, filtro, tono, paneo y espacio |
 | Movimiento y espacio | Pulse Equinox | Simula el sidechain o corta el sonido con 16 pasos, a tempo o libre |
 | Movimiento y espacio | Chorus Nebula | Chorus, flanger y phaser en uno solo |

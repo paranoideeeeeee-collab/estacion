@@ -19,7 +19,7 @@ La herramienta no deja publicar otro contenido con un número ya usado.
 
 ## Reglas de la familia
 - Una versión nueva **siempre** abre los proyectos y presets de las anteriores desde esta publicación.
-- Los identificadores `PLUGIN_MANUFACTURER_CODE` y `PLUGIN_CODE` no cambian nunca. Fabricante: `Grcl`. Usados: `Gcl1`, `Vau1`, `Gcm1`, `Fmi1`, `Tcn1`, `Drn1`, `Ehz1`, `Sdr1`, `Bdt1`, `Pxp1`, `Hho1`, `Pec1`, `Ggt1`, `Mqz1`, `Cnb1`, `Pzn1`, `Mmd1`, `Chs1`, `Peq1`, `Spl1`. `Twl1` ya se usó en Tape Twilight, que se retiró: no se repite.
+- Los identificadores `PLUGIN_MANUFACTURER_CODE` y `PLUGIN_CODE` no cambian nunca. Fabricante: `Grcl`. Usados: `Gcl1`, `Vau1`, `Gcm1`, `Fmi1`, `Tcn1`, `Drn1`, `Ehz1`, `Sdr1`, `Bdt1`, `Pxp1`, `Hho1`, `Pec1`, `Ggt1`, `Mqz1`, `Cnb1`, `Pzn1`, `Mmd1`, `Chs1`, `Peq1`, `Spl1`, `Mor1`. `Twl1` ya se usó en Tape Twilight, que se retiró: no se repite.
 - El fabricante visible es `COMPANY_NAME "Firmament"` en todos: así salen juntos en el DAW.
 - Estilo: claro con rosa de fábrica, letra Host Grotesk, pantalla menta con cuadritos de tamaño variable, sin letras dentro de la pantalla, sombras discretas, cada uno con su proporción y su concepto de cielo.
 - Pasa `pluginval` antes de publicar.

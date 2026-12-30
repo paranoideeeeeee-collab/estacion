@@ -108,12 +108,12 @@
     "vivo": "pantallas/sample-polaris-vivo.jpg",
     "sha256vivo": "a0661847ba31ec9995f4cd21987408e106c777c8b36be85005ac5503cc745808"
    },
-   "huellas": {
-    "1.0.0": "cfd77bfda1ff39a4b945429f7857c8f13ad3d7e3f4f431946dcaf82398918d80"
-   },
    "archivo": "descargas/sample-polaris-1.0.0.zip",
    "sha256": "c2693d9630cea7a06da944169428d0fbcfdbd804481af8389d03a2d7d689994f",
    "peso": 5017161,
+   "huellas": {
+    "1.0.0": "cfd77bfda1ff39a4b945429f7857c8f13ad3d7e3f4f431946dcaf82398918d80"
+   },
    "pantalla": "pantallas/sample-polaris.png"
   },
   {
@@ -547,6 +547,42 @@
    "pantalla": "pantallas/echo-horizon.png"
   },
   {
+   "id": "motion-orbit",
+   "nombre": "Motion Orbit",
+   "titulo": "Motion Orbit",
+   "funcion": "Todo el movimiento",
+   "categoria": "Movimiento y espacio",
+   "tamano": "grande",
+   "frase": "Onda, sidechain o cortes para mover volumen, filtro, tono, paneo y espacio",
+   "version": "1.0.0",
+   "nuevo": "Junta LFO Meridian, Pulse Equinox y Pan Eclipse, con 100 presets",
+   "cuadros": 48,
+   "columnas": 6,
+   "ms": 70,
+   "ventana": {
+    "ancho": 347,
+    "alto": 520,
+    "x": 29,
+    "y": 108,
+    "w": 289,
+    "h": 126,
+    "cuadros": 48,
+    "columnas": 6,
+    "ms": 70,
+    "imagen": "pantallas/motion-orbit-ventana.png",
+    "sha256": "b65e0e7878b84d2dcf2cf541119a30f888354ae1c42333499ae908f3b1b10f50",
+    "vivo": "pantallas/motion-orbit-vivo.jpg",
+    "sha256vivo": "766f4b92546ab6eeb91ca23188b8c200fd517f4398f489b50cbbfc7b2d201ce0"
+   },
+   "huellas": {
+    "1.0.0": "7d0d306ec42e791822a90b2d74e43faf2ed99ee372b63612f034ccc5f5df6da0"
+   },
+   "archivo": "descargas/motion-orbit-1.0.0.zip",
+   "sha256": "cc7c017e677f6e7377e573e2b007a4cef62baaf506318a871111048605a105c3",
+   "peso": 4297394,
+   "pantalla": "pantallas/motion-orbit.png"
+  },
+  {
    "id": "motion-meridian",
    "nombre": "Motion Meridian",
    "titulo": "LFO Meridian",
@@ -769,6 +805,23 @@
     "1.1.0": "7458356e167431590bdf4c9259804563a398ea26e07b804e5046ba42bc96442e"
    },
    "pantalla": "pantallas/gravity-gate.png"
+  }
+ ],
+ "retirados": [
+  {
+   "id": "tape-twilight",
+   "nombre": "Tape Twilight",
+   "titulo": "Tape Twilight"
+  },
+  {
+   "id": "glitch-moon",
+   "nombre": "Glitch Moon",
+   "titulo": "Glitch Moon"
+  },
+  {
+   "id": "medano",
+   "nombre": "Medano",
+   "titulo": "Medano"
   }
  ]
 }

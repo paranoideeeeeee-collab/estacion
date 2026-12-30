@@ -45,7 +45,7 @@ static const Lugar lugares[] = { { "granular-cloud", "Sampler granular", "Instru
 Catalogo Catalogo::leer (const String& json)
 {
     Catalogo c; const auto v = juce::JSON::parse (json); if (! v.isObject() || (int) v["formato"] != 1) return c; const auto h = v["firmament"]; c.hubVersion = h["version"].toString(); c.hubArchivo = h["archivo"].toString(); c.hubSha = h["sha256"].toString().toLowerCase(); c.hubPeso = (juce::int64) h["peso"]; if (! shaSano (c.hubSha) || ! direccionSana (c.hubArchivo)) c.hubVersion = {};
-    if (auto* l = v["plugins"].getArray()) for (auto& p : *l) { Ficha f; if (leerFicha (p, f, true)) c.plugins.push_back (f); } c.valido = true; return c;
+    if (auto* l = v["plugins"].getArray()) for (auto& p : *l) { Ficha f; if (leerFicha (p, f, true)) c.plugins.push_back (f); } if (auto* l = v["retirados"].getArray()) for (auto& p : *l) { Ficha f; f.id = p["id"].toString(); f.nombre = p["nombre"].toString(); f.titulo = p["titulo"].toString(); if (! nombreSano (f.titulo)) f.titulo = f.nombre; f.retirado = true; if (nombreSano (f.id) && nombreSano (f.nombre) && c.retirados.size() < 200) c.retirados.push_back (f); } c.valido = true; return c;
 }
 static bool leerFicha (const juce::var& p, Ficha& f, bool deInternet)
 {
@@ -113,7 +113,7 @@ File Nucleo::vst3DeFabrica()
     return File::getSpecialLocation (File::userHomeDirectory).getChildFile (".vst3");
    #endif
 }
-Nucleo::Nucleo (String b, File d, File v) : base (std::move (b)), datos (std::move (d)), vst3 (std::move (v)) { datos.createDirectory(); const auto g = datos.getChildFile ("carpeta.txt").loadFileAsString().trim(); if (g.isNotEmpty() && File::isAbsolutePath (g)) vst3 = File (g); const auto q = datos.getChildFile ("fuente.txt").loadFileAsString().trim(); if (fuenteSana (q)) base = q; usarGuardado(); }
+Nucleo::Nucleo (String b, File d, File v) : base (std::move (b)), datos (std::move (d)), vst3 (std::move (v)) { datos.createDirectory(); const auto g = datos.getChildFile ("carpeta.txt").loadFileAsString().trim(); if (g.isNotEmpty() && File::isAbsolutePath (g)) vst3 = File (g); const auto q = datos.getChildFile ("fuente.txt").loadFileAsString().trim(); if (q.startsWith ("https://gitlab.com/paranoideeeeeee/") && base.contains ("githubusercontent")) datos.getChildFile ("fuente.txt").deleteFile(); else if (fuenteSana (q)) base = q; usarGuardado(); }          // desde la 3.1 todo sale de GitHub
 bool Nucleo::fuenteSana (const String& u) { const auto r = u.fromFirstOccurrenceOf ("https://", false, false); return u.startsWith ("https://") && u.endsWith ("/") && u.length() < 300 && ! u.contains ("..") && r.containsOnly ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_./") && (r.startsWith ("gitlab.com/") || r.startsWith ("raw.githubusercontent.com/") || r.upToFirstOccurrenceOf ("/", false, false).endsWith (".gitlab.io") || r.upToFirstOccurrenceOf ("/", false, false).endsWith (".pages.dev")); }
 void Nucleo::usarCarpeta (const File& f) { vst3 = f; datos.getChildFile ("carpeta.txt").replaceWithText (f.getFullPathName()); }
 bool Nucleo::usarGuardado() { auto c = Catalogo::leer (datos.getChildFile ("catalogo.json").loadFileAsString()); if (c.valido) { const juce::ScopedLock l (candado); remoto = std::move (c); } juntar(); return true; }
@@ -175,9 +175,11 @@ void Nucleo::juntar()                                                           
     for (auto& j : cajon().findChildFiles (File::findFiles, false, "*.json"))
     {
         const auto v = juce::JSON::parse (j.loadFileAsString()); Ficha f; if (! leerFicha (v["plugin"], f, false)) continue; f.paquete = cajon().getChildFile (f.id + ".zip"); if (! f.paquete.existsAsFile() || j.getFileNameWithoutExtension() != f.id) continue; bool esta = false;
-        for (auto& [o, r] : l) if (r.id == f.id) { esta = true; const auto h = r.huellas; if (compararVersion (f.version, r.version) >= 0) r = f; for (auto& q : h) r.huellas.insert (q); for (auto& q : f.huellas) r.huellas.insert (q); } if (! esta) l.push_back ({ juce::jlimit (0, 100000, (int) v["plugin"]["orden"]), f });
+        for (auto& [o, r] : l) if (r.id == f.id) { esta = true; const auto h = r.huellas; if (const int k = compararVersion (f.version, r.version); k > 0) r = f; else if (k == 0) r.respaldo = f.paquete; for (auto& q : h) r.huellas.insert (q); for (auto& q : f.huellas) r.huellas.insert (q); } if (! esta) l.push_back ({ juce::jlimit (0, 100000, (int) v["plugin"]["orden"]), f });
     }
-    std::stable_sort (l.begin(), l.end(), [] (auto& a, auto& b) { return a.first < b.first; }); c.plugins.clear(); for (auto& q : l) { if (q.second.paquete != File()) for (auto& a : { pantalla (q.second), ventana (q.second), vivo (q.second) }) { const auto p = cajon().getChildFile (a.getFileName()); if (p.existsAsFile() && (! a.existsAsFile() || a.getSize() != p.getSize())) { a.getParentDirectory().createDirectory(); p.copyFileTo (a); } } q.second.retirado = q.second.id == "tape-twilight"; c.plugins.push_back (q.second); }          // los que ya no son de la familia solo salen si los tienes puestos, para poder quitarlos
+    std::stable_sort (l.begin(), l.end(), [] (auto& a, auto& b) { return a.first < b.first; }); c.plugins.clear(); for (auto& q : l) { if (q.second.paquete != File() || q.second.respaldo != File()) for (auto& a : { pantalla (q.second), ventana (q.second), vivo (q.second) }) { const auto p = cajon().getChildFile (a.getFileName()); if (p.existsAsFile() && (! a.existsAsFile() || a.getSize() != p.getSize())) { a.getParentDirectory().createDirectory(); p.copyFileTo (a); } } c.plugins.push_back (q.second); }
+    static const char* const viejos[][2] = { { "tape-twilight", "Tape Twilight" }, { "glitch-moon", "Glitch Moon" }, { "medano", "Medano" } }; auto fuera = c.retirados; for (auto& q : viejos) { bool esta = false; for (auto& f : fuera) esta = esta || f.id == q[0]; if (! esta) { Ficha f; f.id = q[0]; f.nombre = f.titulo = q[1]; fuera.push_back (f); } }          // los que ya no son de la familia solo salen si los tienes puestos, para poder quitarlos
+    c.retirados.clear(); for (auto& f : fuera) { bool esta = false; for (auto& q : c.plugins) if (q.id == f.id) { q.retirado = esta = true; } if (! esta) { f.retirado = true; f.funcion = U8 ("Lo puedes borrar"); f.version = "0"; c.retirados.push_back (f); } }
     const auto ver = cajon().getChildFile ("hub.version").loadFileAsString().trim(); if (ver.isNotEmpty() && cajon().getChildFile ("Firmament.exe").existsAsFile() && compararVersion (ver, FIRMAMENT_VERSION) > 0 && (c.hubVersion.isEmpty() || compararVersion (ver, c.hubVersion) >= 0)) { c.hubVersion = ver; c.hubPaquete = cajon().getChildFile ("Firmament.exe"); } c.valido = true; const juce::ScopedLock k (candado); cat = std::move (c);
 }
 File Nucleo::buscarInstalado (const Ficha& f) const { const auto n = f.nombre + ".vst3"; if (vst3.getChildFile (n).exists()) return vst3.getChildFile (n); if (vst3.isDirectory()) for (auto& s : vst3.findChildFiles (File::findDirectories, false)) if (! s.hasFileExtension ("vst3") && s.getChildFile (n).exists()) return s.getChildFile (n); return {}; }
@@ -185,11 +187,11 @@ String Nucleo::versionDe (const Ficha& f, const File& v) const
 {
     const auto d = interior (v); const auto clave = d.getFullPathName(); const auto fecha = d.getLastModificationTime().toMilliseconds() + d.getSize(); String h; { const juce::ScopedLock l (candado); auto it = memoria.find (clave); if (it != memoria.end() && it->second.first == fecha) h = it->second.second; } if (h.isEmpty()) { h = sha256 (d); const juce::ScopedLock l (candado); memoria[clave] = { fecha, h }; } auto it = f.huellas.find (h); return it != f.huellas.end() ? it->second : String();
 }
-Estado Nucleo::estado (const Ficha& f) const { Estado e; e.lugar = buscarInstalado (f); e.instalado = e.lugar != File(); if (e.instalado) { e.version = versionDe (f, e.lugar); e.hayNueva = e.version.isEmpty() || compararVersion (f.version, e.version) > 0; } const auto a = anteriores (f); e.programa = programa (f).existsAsFile(); e.tieneAnterior = a.getChildFile (f.nombre + ".vst3").exists(); if (e.tieneAnterior) e.anterior = versionDe (f, a.getChildFile (f.nombre + ".vst3")); return e; }
+Estado Nucleo::estado (const Ficha& f) const { Estado e; e.lugar = buscarInstalado (f); if (f.retirado && e.lugar == File()) if (const auto l = copias (f); ! l.empty()) e.lugar = l.front(); e.instalado = e.lugar != File(); if (e.instalado) { e.version = versionDe (f, e.lugar); e.hayNueva = e.version.isEmpty() || compararVersion (f.version, e.version) > 0; } const auto a = anteriores (f); e.programa = programa (f).existsAsFile(); e.tieneAnterior = a.getChildFile (f.nombre + ".vst3").exists(); if (e.tieneAnterior) e.anterior = versionDe (f, a.getChildFile (f.nombre + ".vst3")); return e; }
 
 Res Nucleo::traer (const Ficha& f, std::function<bool (float)> avisa, File& carpeta) const      // descarga, comprueba y desempaca
 {
-    const bool local = f.paquete.existsAsFile(); const auto z = local ? f.paquete : datos.getChildFile ("Descargas").getChildFile (f.id + "-" + f.version + ".zip"); if (! local) if (! z.existsAsFile() || sha256 (z) != f.sha) if (const auto r = descargar (f.archivo, f.sha, f.peso, z, std::move (avisa)); r != Res::bien) return r;
+    const auto propio = f.paquete.existsAsFile() ? f.paquete : ! servidor && f.respaldo.existsAsFile() ? f.respaldo : File(); const bool local = propio != File(); auto z = local ? propio : datos.getChildFile ("Descargas").getChildFile (f.id + "-" + f.version + ".zip"); if (! local) if (! z.existsAsFile() || sha256 (z) != f.sha) if (const auto r = [&] { auto q = Res::error; for (int i = 0; i < 3; ++i) { if (i > 0) juce::Thread::sleep (400 * i); q = descargar (f.archivo, f.sha, f.peso, z, avisa); if (q != Res::sinInternet && q != Res::danado) break; } return q; }(); r != Res::bien) { if (r == Res::cancelado || ! f.respaldo.existsAsFile()) return r; z = f.respaldo; }
     carpeta = datos.getChildFile ("Listo").getChildFile (f.id); carpeta.deleteRecursively(); carpeta.createDirectory(); { juce::ZipFile zip (z); if (zip.getNumEntries() == 0 || zip.getNumEntries() > 400) return Res::danado; for (int i = 0; i < zip.getNumEntries(); ++i) { const auto n = zip.getEntry (i)->filename.replaceCharacter ('\\', '/'); if (n.startsWith ("/") || n.contains ("..") || n.contains (":")) return Res::danado; } if (zip.uncompressTo (carpeta).failed()) return Res::error; }
     if (! carpeta.getChildFile (f.nombre + ".vst3").exists()) for (auto& s : carpeta.findChildFiles (File::findDirectories, false)) if (s.getChildFile (f.nombre + ".vst3").exists()) { carpeta = s; break; } const auto v = carpeta.getChildFile (f.nombre + ".vst3"); return interior (v).existsAsFile() ? Res::bien : Res::danado;
 }
@@ -204,7 +206,33 @@ Res Nucleo::instalar (const std::vector<Ficha>& l, Avance avisa, std::map<String
     }
     std::vector<Res> r; hacerTodo (tareas, r); for (size_t i = 0; i < listos.size(); ++i) { auto& [f, c] = listos[i]; cada[f.id] = r[i]; if (r[i] == Res::bien) { const auto e = c.getChildFile (f.nombre + ".exe"); if (e.existsAsFile()) { programa (f).getParentDirectory().createDirectory(); programa (f).deleteFile(); e.copyFileTo (programa (f)); } else if (distinta[f.id]) programa (f).deleteFile(); datos.getChildFile ("Descargas").getChildFile (f.id + "-" + f.version + ".zip").deleteFile(); } datos.getChildFile ("Listo").getChildFile (f.id).deleteRecursively(); } for (auto& q : cada) if (q.second != Res::bien) return q.second; return Res::bien;
 }
-Res Nucleo::quitar (const Ficha& f) { const auto e = estado (f); if (! e.instalado) return Res::bien; std::vector<Res> r; const auto q = hacerTodo ({ { false, {}, e.lugar } }, r); if (q == Res::bien) { programa (f).getParentDirectory().deleteRecursively(); anteriores (f).deleteRecursively(); } return q; }
+//==== borrar ==================================================================
+std::vector<File>& Nucleo::otrasCarpetas()                                         // donde tambien suelen quedar plugins
+{
+    static std::vector<File> l = []
+    {
+        std::vector<File> q;
+       #if JUCE_WINDOWS
+        q = { vst3DeFabrica(), File::getSpecialLocation (File::windowsLocalAppData).getChildFile ("Programs\\Common\\VST3") };
+       #endif
+        return q;
+    }(); return l;
+}
+std::vector<File> Nucleo::copias (const Ficha& f) const                            // todas las que haya, primero la que usa tu DAW
+{
+    std::vector<File> l; const auto n = f.nombre + ".vst3"; const auto pon = [&] (const File& x) { if (x.exists() && std::find (l.begin(), l.end(), x) == l.end()) l.push_back (x); }; std::function<void (const File&, int)> mira = [&] (const File& d, int hondo) { if (! d.isDirectory()) return; pon (d.getChildFile (n)); if (hondo > 0) for (auto& s : d.findChildFiles (File::findDirectories, false)) if (! s.hasFileExtension ("vst3") && ! s.isSymbolicLink()) mira (s, hondo - 1); };
+    if (const auto p = buscarInstalado (f); p != File()) l.push_back (p); mira (vst3, 2); for (auto& d : otrasCarpetas()) mira (d, 2); return l;
+}
+Res Nucleo::quitarVarios (const std::vector<Ficha>& l, std::map<String, Res>& cada)
+{
+    cada.clear(); std::vector<Tarea> t; std::vector<String> de; for (auto& f : l) { cada[f.id] = Res::bien; for (auto& c : copias (f)) { t.push_back ({ false, {}, c }); de.push_back (f.id); } } std::vector<Res> r; hacerTodo (t, r); for (size_t i = 0; i < t.size(); ++i) if (r[i] != Res::bien) cada[de[i]] = r[i]; for (auto& f : l) if (cada[f.id] == Res::bien) { programa (f).getParentDirectory().deleteRecursively(); anteriores (f).deleteRecursively(); } for (auto& q : cada) if (q.second != Res::bien) return q.second; return Res::bien;
+}
+static juce::int64 pesa (const File& f) { if (! f.isDirectory()) return f.getSize(); juce::int64 n = 0; for (auto& x : f.findChildFiles (File::findFiles, true)) n += x.getSize(); return n; }
+Sobras Nucleo::sobras() const
+{
+    Sobras s; const auto c = catalogo(); for (auto& f : c.plugins) if (! f.retirado && buscarInstalado (f) != File()) { auto l = copias (f); for (size_t i = 1; i < l.size(); ++i) { s.copias.push_back (l[i]); s.peso += pesa (l[i]); } } for (auto* n : { "Anteriores", "Descargas", "Listo" }) { const auto d = datos.getChildFile (n); if (const auto p = d.isDirectory() ? pesa (d) : 0; p > 0) { s.carpetas.push_back (d); s.peso += p; } } return s;
+}
+Res Nucleo::limpiar() { const auto s = sobras(); std::vector<Tarea> t; for (auto& f : s.copias) t.push_back ({ false, {}, f }); std::vector<Res> r; const auto q = hacerTodo (t, r); for (auto& d : s.carpetas) d.deleteRecursively(); return q; }
 Res Nucleo::regresar (const Ficha& f)                                              // cambia la de ahora por la guardada; se puede ir y venir
 {
     const auto e = estado (f); if (! e.tieneAnterior) return Res::error; const auto t = datos.getChildFile ("Listo").getChildFile (f.id); t.deleteRecursively(); t.getParentDirectory().createDirectory(); if (! anteriores (f).copyDirectoryTo (t)) return Res::error; std::vector<Res> r; const auto destino = e.instalado ? e.lugar : vst3.getChildFile (f.nombre + ".vst3"); const auto copia = datos.getChildFile ("Listo").getChildFile (f.id + "-ahora"); copia.deleteRecursively(); if (e.instalado) { copia.createDirectory(); const auto d = copia.getChildFile (f.nombre + ".vst3"); if (! (e.lugar.isDirectory() ? e.lugar.copyDirectoryTo (d) : e.lugar.copyFileTo (d))) return Res::error; if (programa (f).existsAsFile()) programa (f).copyFileTo (copia.getChildFile (f.nombre + ".exe")); }

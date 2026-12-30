@@ -1,0 +1,26 @@
+{
+ "orden": 125,
+ "id": "motion-orbit",
+ "nombre": "Motion Orbit",
+ "titulo": "Motion Orbit",
+ "funcion": "Todo el movimiento",
+ "categoria": "Movimiento y espacio",
+ "tamano": "grande",
+ "frase": "Onda, sidechain o cortes para mover volumen, filtro, tono, paneo y espacio",
+ "version": "1.0.0",
+ "nuevo": "Junta LFO Meridian, Pulse Equinox y Pan Eclipse, con 100 presets",
+ "cuadros": 48,
+ "columnas": 6,
+ "ms": 70,
+ "ventana": {
+  "ancho": 347,
+  "alto": 520,
+  "x": 29,
+  "y": 108,
+  "w": 289,
+  "h": 126,
+  "cuadros": 48,
+  "columnas": 6,
+  "ms": 70
+ }
+}

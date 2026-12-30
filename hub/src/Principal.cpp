@@ -1,7 +1,7 @@
 #include "Ventana.h"
 #include "BinaryData.h"
 #ifndef FIRMAMENT_FUENTE
- #define FIRMAMENT_FUENTE "https://gitlab.com/paranoideeeeeee/estacion/-/raw/main/"
+ #define FIRMAMENT_FUENTE "https://raw.githubusercontent.com/paranoideeeeeee-collab/estacion/main/"
 #endif
 using namespace firmament;
 static File datos()
@@ -24,8 +24,8 @@ struct App : juce::JUCEApplication
     void shutdown() override { ventana = nullptr; nucleo = nullptr; } void systemRequestedQuit() override { quit(); } void anotherInstanceStarted (const String&) override { if (ventana) ventana->toFront (true); }
     struct V : juce::DocumentWindow
     {
-        explicit V (Nucleo& n) : juce::DocumentWindow ("Firmament", juce::Colours::white, minimiseButton | closeButton)
-        { setUsingNativeTitleBar (true); auto* p = new Panel (n, datos()); setContentOwned (p, true); if (auto* peer = getPeer()) peer->setIcon (juce::ImageFileFormat::loadFrom (BinaryData::icono_png, BinaryData::icono_pngSize)); setResizable (false, false); centreWithSize (getWidth(), getHeight()); setVisible (true); p->acomodar(); centreWithSize (getWidth(), getHeight()); if (Panel::yaInstalada()) Panel::quitarEstacion(); else if (Panel::veniaDeEstacion() || Panel::casa().existsAsFile()) p->instalarme(); p->buscar(); }
+        explicit V (Nucleo& n) : juce::DocumentWindow ("Firmament", juce::Colours::white, allButtons)
+        { setUsingNativeTitleBar (true); auto* p = new Panel (n, datos()); setContentOwned (p, true); if (auto* peer = getPeer()) peer->setIcon (juce::ImageFileFormat::loadFrom (BinaryData::icono_png, BinaryData::icono_pngSize)); setResizable (true, false); setResizeLimits (760, 520, 6000, 4000); centreWithSize (getWidth(), getHeight()); setVisible (true); centreWithSize (getWidth(), getHeight()); if (Panel::yaInstalada()) Panel::quitarEstacion(); else if (Panel::veniaDeEstacion() || Panel::casa().existsAsFile()) p->instalarme(); p->buscar(); }
         void closeButtonPressed() override { juce::JUCEApplication::getInstance()->systemRequestedQuit(); }
     };
     std::unique_ptr<Nucleo> nucleo; std::unique_ptr<V> ventana;

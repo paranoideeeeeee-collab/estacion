@@ -17,9 +17,11 @@ struct Ficha                                                                    
 {
     String id, nombre, titulo, funcion, categoria, frase, version, nuevo, archivo, sha, pantalla; bool grande = true, retirado = false; juce::int64 peso = 0; int cuadros = 1, columnas = 1, ms = 70; std::map<String, String> huellas;       // huella del archivo -> version
     Vista vista;
+    File respaldo;                                                                 // la misma version, guardada aqui por si no hay internet
     File paquete;                                                                  // si llego por chat: el zip guardado aqui, en vez de una descarga
 };
-struct Catalogo { std::vector<Ficha> plugins; String hubVersion, hubArchivo, hubSha; juce::int64 hubPeso = 0; File hubPaquete; bool valido = false; static Catalogo leer (const String& json); };
+struct Catalogo { std::vector<Ficha> plugins, retirados; String hubVersion, hubArchivo, hubSha; juce::int64 hubPeso = 0; File hubPaquete; bool valido = false; static Catalogo leer (const String& json); };
+struct Sobras { std::vector<File> copias, carpetas; juce::int64 peso = 0; };                        // copias repetidas en otras carpetas, y lo que se fue guardando de versiones viejas
 struct Estado { bool instalado = false; String version; File lugar; bool hayNueva = false; bool tieneAnterior = false; String anterior; bool programa = false; };
 enum class Res { bien, sinInternet, danado, abierto, sinPermiso, cancelado, error }; String explicar (Res);
 struct Tarea { bool poner = true; File de, a; };
@@ -39,7 +41,7 @@ public:
     String fuente() const { const juce::ScopedLock l (candado); return base; } static bool fuenteSana (const String&);       // la direccion se puede cambiar con un paquete, sin otro .exe
     Res buscar(); Catalogo catalogo() const { const juce::ScopedLock l (candado); return cat; } bool usarGuardado();
     Estado estado (const Ficha&) const; File pantalla (const Ficha& f) const { return datos.getChildFile ("Pantallas").getChildFile (f.id + ".png"); } File ventana (const Ficha& f) const { return datos.getChildFile ("Pantallas").getChildFile (f.id + "-ventana.png"); } File vivo (const Ficha& f) const { return datos.getChildFile ("Pantallas").getChildFile (f.id + "-vivo.jpg"); } File programa (const Ficha& f) const { return datos.getChildFile ("Programas").getChildFile (f.nombre).getChildFile (f.nombre + ".exe"); }
-    Res instalar (const std::vector<Ficha>&, Avance, std::map<String, Res>& cada); Res quitar (const Ficha&); Res regresar (const Ficha&); Res abrir (const Ficha&, Avance, File& programa);
+    Res instalar (const std::vector<Ficha>&, Avance, std::map<String, Res>& cada); Res quitar (const Ficha& f) { std::map<String, Res> c; return quitarVarios ({ f }, c); } Res quitarVarios (const std::vector<Ficha>&, std::map<String, Res>& cada); std::vector<File> copias (const Ficha&) const; static std::vector<File>& otrasCarpetas(); Sobras sobras() const; Res limpiar(); Res regresar (const Ficha&); Res abrir (const Ficha&, Avance, File& programa);
     Res descargar (const String& archivo, const String& sha, juce::int64 peso, const File& destino, std::function<bool (float)>) const;
     File carpetaVst3() const { return vst3; } void usarCarpeta (const File&); File carpetaDatos() const { return datos; } static File vst3DeFabrica();
 private:
