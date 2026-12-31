@@ -1,36 +1,40 @@
 #pragma once
-#include "Pantalla.h"
+#include "Mapa.h"
 #include "Reproductor.h"
+#include "Actualiza.h"
 
 namespace galaxia
 {
-struct Tema { bool claro = true; juce::Colour b1, b2, fg, dim, line, k1, k2, riel, tray, off, acc, accT, menu, marco, sombra, hundo; void pon (bool); };
-extern Tema tm;
-struct Letra { Letra(); juce::Font de (int peso, float px) const; juce::Typeface::Ptr cara[3]; };
-
 class Lista : public juce::Component                                                  // solo pinta los renglones que se ven
 {
 public:
-    Lista (Biblioteca& b, Letra& l) : bib (b), le (l) {} void pon (std::vector<int> v) { V = std::move (v); y = 0; repaint(); } void muestra (int sonido); void paint (juce::Graphics&) override;
-    void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { corre (y - w.deltaY * 210); } void mouseMove (const juce::MouseEvent& e) override { const int k = en (e.position.y); if (k != sobre) { sobre = k; repaint(); } } void mouseExit (const juce::MouseEvent&) override { sobre = -1; repaint(); }
-    void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseUp (const juce::MouseEvent&) override; std::vector<int> V; int sel = -1; juce::String vacio; std::function<void (int)> onToca, onMenu, onArrastra; float y = 0;
+    static constexpr float R = 36; Lista (Biblioteca& b, Letra& l) : bib (b), le (l) {} void pon (std::vector<int> v) { V = std::move (v); y = ym = 0; nacio = ahora(); repaint(); } void muestra (int sonido); void paint (juce::Graphics&) override; bool cuadro (float dt, float nivel, bool suena);
+    void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { corre (ym - w.deltaY * 240); } void mouseMove (const juce::MouseEvent& e) override; void mouseExit (const juce::MouseEvent&) override { sobre = -1; enCor = false; } void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseUp (const juce::MouseEvent&) override;
+    std::vector<int> V; int sel = -1; String vacio; std::function<void (int)> onToca, onMenu, onArrastra, onFav; float y = 0;
 private:
-    int en (float py) const { const int k = (int) std::floor ((py + y) / 32); return k >= 0 && k < (int) V.size() ? k : -1; } void corre (float a) { y = std::clamp (a, 0.0f, std::max (0.0f, V.size() * 32.0f + 14 - getHeight())); repaint(); } Biblioteca& bib; Letra& le; int sobre = -1, baja = -1; bool ya = false;
+    int en (float py) const { const int k = (int) std::floor ((py + y) / R); return k >= 0 && k < (int) V.size() ? k : -1; } void corre (float a) { ym = std::clamp (a, 0.0f, std::max (0.0f, (float) V.size() * R + 10 - (float) getHeight())); } Biblioteca& bib; Letra& le; int sobre = -1, baja = -1; bool ya = false, enCor = false, suena = false; float ym = 0, niv = 0; double nacio = -9; std::map<int, float> luz;
 };
 
 class Panel : public juce::Component, public juce::FileDragAndDropTarget, public juce::DragAndDropContainer, private juce::Timer, private juce::TextEditor::Listener
 {
 public:
-    Panel (juce::File datos, bool conSonido); ~Panel() override; void paint (juce::Graphics&) override; void resized() override; bool keyPressed (const juce::KeyPress&) override;
-    void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseUp (const juce::MouseEvent&) override; void mouseMove (const juce::MouseEvent&) override; void mouseExit (const juce::MouseEvent&) override;
-    bool isInterestedInFileDrag (const juce::StringArray&) override { return true; } void filesDropped (const juce::StringArray&, int, int) override;
-    void tic(); void toca (int i, bool mapa, double desde = 0); void filtrar (bool encuadrar = true); void ponChico (bool); void ponTema (bool claro); void guardaAjustes(); juce::File copiaPara (int i); int semis (const Sonido&) const; void agregaCarpeta(); void revisaSiToca(); void abre (int cual);
-    Letra le; Biblioteca bib; Reproductor son; Pantalla gal; Lista lis; juce::TextEditor busca; Filtro f; int sel = -1, centro = -1, fijo = -1; bool chico = false; std::vector<int> L; juce::File casa; juce::ValueTree aj { "ajustes" }; std::function<void()> onMedida; std::function<void (const juce::StringArray&)> pruebaArrastre;
-    enum Id { nada, todo, uno, loops, tono_, tempo_, favs, carp, mini, tema, cor, play, onda, arr, tecla = 100, etiqueta = 200, flota = 1000 }; juce::Rectangle<float> zona (int id) const; int flotando = 0;          // flotando: 0 nada, 1 tono, 2 tempo, 3 carpetas, 4 menu de un sonido, 5 salidas
+    Panel (juce::File datos, bool conSonido, juce::File motores = {}); ~Panel() override; void paint (juce::Graphics&) override; void paintOverChildren (juce::Graphics&) override; void resized() override; bool keyPressed (const juce::KeyPress&) override;
+    void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseUp (const juce::MouseEvent&) override; void mouseMove (const juce::MouseEvent&) override; void mouseExit (const juce::MouseEvent&) override; void mouseDoubleClick (const juce::MouseEvent&) override;
+    bool isInterestedInFileDrag (const juce::StringArray&) override { return true; } void fileDragEnter (const juce::StringArray&, int, int) override { mapa.soltando = true; } void fileDragExit (const juce::StringArray&) override { mapa.soltando = false; } void filesDropped (const juce::StringArray&, int, int) override;
+    void tic(); void paso (float dt); void toca (int i, bool mapa, double desde = 0); void filtrar(); void ponChico (bool); void ponTema (bool claro); void guardaAjustes(); juce::File copiaPara (int i); int semis (const Sonido&) const; void agregaCarpeta(); void revisaSiToca(); void abre (int cual); void cierra(); void favorito (int i); void enfoca (int grupo);
+    Letra le; Actualiza act; std::function<void()> onReinicia; int fingeAct = 0; Biblioteca bib; Reproductor son; Mapa mapa; Lista lis; juce::TextEditor busca; Filtro f; int sel = -1, centro = -1, fijo = -1; bool chico = false; std::vector<int> L; juce::File casa; juce::ValueTree aj { "ajustes" }; std::function<void()> onMedida, onMin, onMax, onCierra; std::function<void (const juce::StringArray&)> pruebaArrastre; bool moverVentana = true, forzarReposo = false;
+    enum Id { nada, play, anillo, cor, mas, arr, tema, mini, minz, maxz, cerrar, flota, nuevo, tecla = 100 }; RF zona (int id) const; int flotando = 0;                                    // flotando: 0 nada, 1 tono, 2 tempo, 3 carpetas, 4 menu de un sonido, 5 salidas
+    struct Zona { RF r; int id; };
+    struct Barra : juce::Component                                                    // la barra de abajo: lo que eliges se estira y dice su nombre
+    {
+        enum { todo, uno, loops, favs, tono_, tempo_, forma, carp, nB }; explicit Barra (Panel& p_) : p (p_) {} Panel& p; void paint (juce::Graphics&) override; bool cuadro (float dt); void mouseMove (const juce::MouseEvent& e) override { pon (en (e.position)); } void mouseExit (const juce::MouseEvent&) override { pon (-1); } void mouseDown (const juce::MouseEvent&) override; void mouseUp (const juce::MouseEvent&) override { baja = -1; } bool hitTest (int x, int y) override { return caja().contains ((float) x, (float) y); }
+        int en (PF) const; RF zona (int k) const; RF caja() const; bool prendido (int k) const; String dice (int k) const; void pon (int k) { if (k != sobre) { sobre = k; setMouseCursor (k >= 0 ? juce::MouseCursor::PointingHandCursor : juce::MouseCursor::NormalCursor); } } Resorte w[nB], pul[nB], gira; float luz[nB] {}, on[nB] {}, pop = 0; int sobre = -1, baja = -1, ult = 0; bool primera = true;
+    } barra { *this };
+    juce::Point<int> medida() const { return chico ? juce::Point<int> (252, 416) : juce::Point<int> ((int) aj.getProperty ("anchoC", 894), (int) aj.getProperty ("altoC", 620)); }
 private:
-    struct Zona { juce::Rectangle<float> r; int id; }; struct Flota : juce::Component { explicit Flota (Panel& p_) : p (p_) {} Panel& p; void paint (juce::Graphics&) override; void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseMove (const juce::MouseEvent&) override; juce::Rectangle<float> caja; std::vector<Zona> z; int sobre = -1, agarra = 0; };
-    void timerCallback() override { tic(); } void textEditorTextChanged (juce::TextEditor&) override; void textEditorReturnKeyPressed (juce::TextEditor&) override; void textEditorEscapeKeyPressed (juce::TextEditor&) override;
-    int en (juce::Point<float>) const; void pica (int id, juce::Point<float>); void armaFlota(); void picaFlota (int id); void cierra(); void lista(); void teclado (juce::Graphics&, juce::Rectangle<float>, int marcada, int punto, bool apagado); static std::vector<Zona> teclas (juce::Rectangle<float>); void arrastra (int i); void boton (juce::Graphics&, int id, const juce::String&, bool on, bool flecha); void icono (juce::Graphics&, int id, bool on); const Sonido* visto() const; bool vacio() const { return bib.carpetas.isEmpty(); } void pintaOnda (juce::Graphics&); juce::String abrevia (int) const; void miraCarpetas(); void ponCursor (int id);
-    std::vector<Zona> z; Flota flo { *this }; int sobre = 0, baja = 0, menuDe = -1; bool yaArrastro = false; std::array<int, kInstr> cuantos {}; std::unique_ptr<juce::FileChooser> elector; juce::uint32 ultimaRev = 0; bool sonaba = false; int cuadros = 0; juce::Rectangle<float> rLcd, rOnda, rNom; std::unique_ptr<juce::TooltipWindow> globo; bool conSonido_; std::shared_ptr<const Toma> formaDe; std::vector<juce::String> salidas; juce::String leido;
+    struct Flota : juce::Component { explicit Flota (Panel& p_) : p (p_) {} Panel& p; void paint (juce::Graphics&) override; void contenido (juce::Graphics&); void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseMove (const juce::MouseEvent&) override; RF caja; PF ancla; std::vector<Zona> z; int sobre = -1, agarra = 0; Resorte abre; } flo { *this };
+    struct Chispa { float x, y, vx, vy, e, v, r; }; void timerCallback() override { tic(); } void textEditorTextChanged (juce::TextEditor&) override; void textEditorReturnKeyPressed (juce::TextEditor&) override; void textEditorEscapeKeyPressed (juce::TextEditor&) override; void textEditorFocusLost (juce::TextEditor&) override { repaint (0, 0, getWidth(), 54); }
+    int en (PF) const; void pica (int id, PF); void armaFlota(); void picaFlota (int id); void lista(); static std::vector<Zona> teclas (RF); void arrastra (int i); const Sonido* visto() const; bool vacio() const { return bib.carpetas.isEmpty(); } void pintaDisco (juce::Graphics&); void pintaTeclas (juce::Graphics&, bool apagado); void ponFondo (float e); float hov (int id) const { const auto i = luz.find (id); return i == luz.end() ? 0 : i->second; } float apr (int id) const { const auto i = hunde.find (id); return i == hunde.end() ? 0 : i->second.x; } void ventanita (juce::Graphics&); void lee_ (const Sonido*);
+    std::vector<Zona> z; std::map<int, float> luz; std::map<int, Resorte> hunde; int sobre = 0, baja = 0, menuDe = -1; bool yaArrastro = false; std::unique_ptr<juce::FileChooser> elector; juce::uint32 ultimaRev = 0; int cuadros = 0; RF rP, rC, rL, rNom, rTec, rBus; PF cD; float eD = 1; std::shared_ptr<const Toma> formaDe; std::vector<String> salidas; String leido, nomA, nomB, metaT; bool conSonido_; juce::Image fondoIm; static constexpr int kB = 96; std::array<float, kB> barraY {}, barraM {}; Matriz mIzq, mDer; String lIzq, lDer; float actA = 0; int actE = 0; float niv = 0, tocaA = 0, nomT = 1, busA = 0; double posV = 0; std::vector<Chispa> ch; Resorte latido; double antes = 0; juce::ComponentDragger jala; bool moviendoV = false; double saludo = 0, toque = 0; juce::Point<float> ultRaton;
 };
 }

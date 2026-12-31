@@ -31,7 +31,7 @@ public:
     void guarda(); static bool sirve (const juce::File&); static std::unique_ptr<Sonido> oye (const juce::File&, juce::AudioFormatManager&, const juce::String& raizCarpeta);
     juce::File casa; juce::AudioFormatManager formatos;
 private:
-    void run() override; void carga(); void acomoda(); void aplicaTuyo (Sonido&); void escribeTuyo();
+    void run() override; void respalda(); void carga(); void acomoda(); void aplicaTuyo (Sonido&); void escribeTuyo();
     std::vector<std::unique_ptr<Sonido>> nuevos; juce::StringArray idos; std::mutex cerrojo; std::unordered_map<std::string, std::pair<juce::int64, juce::int64>> conocidos; juce::StringArray pedidas; std::atomic<bool> ocupado { false }, otra { false }; std::atomic<int> listos { 0 }, total { 0 }; std::unordered_map<std::string, int> donde; struct Tuyo { bool fav = false; int instr = -1, loop = -1; }; std::map<uint64_t, Tuyo> tuyo; int nRep = 0; bool sucio = false; juce::uint32 ultima = 0;
 };
 }

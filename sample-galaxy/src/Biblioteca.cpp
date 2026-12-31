@@ -36,8 +36,13 @@ std::unique_ptr<Sonido> Biblioteca::oye (const File& f, juce::AudioFormatManager
 
 //==== el indice ===================================================================
 static constexpr int kFirma = 0x53474C31;
-Biblioteca::Biblioteca (File d) : juce::Thread ("Biblioteca"), casa (d) { formatos.registerBasicFormats(); casa.createDirectory(); carga(); acomoda(); for (auto& s : todos) { s->u = s->x; s->v = s->y; } revisar(); }
+Biblioteca::Biblioteca (File d) : juce::Thread ("Biblioteca"), casa (d) { formatos.registerBasicFormats(); casa.createDirectory(); respalda(); carga(); acomoda(); for (auto& s : todos) { s->u = s->x; s->v = s->y; } revisar(); }
 Biblioteca::~Biblioteca() { signalThreadShouldExit(); notify(); stopThread (8000); recoge(); guarda(); }
+void Biblioteca::respalda()                                                         // antes de abrir: una copia de tus favoritos y cambios, la de la version 1 no se toca nunca
+{
+    const auto r = casa.getChildFile ("respaldo"); r.createDirectory(); for (auto* n : { "tuyo.txt", "carpetas.txt" }) { const auto o = casa.getChildFile (n); if (o.getSize() > 0) { if (const auto p = r.getChildFile (String ("version 1 - ") + n); ! p.existsAsFile()) o.copyFileTo (p); o.copyFileTo (r.getChildFile (String ("ultimo - ") + n)); } }
+    if (const auto t = casa.getChildFile ("tuyo.txt"), u = r.getChildFile ("ultimo - tuyo.txt"); ! t.existsAsFile() && u.existsAsFile()) u.copyFileTo (t);
+}
 void Biblioteca::carga()
 {
     carpetas.addLines (casa.getChildFile ("carpetas.txt").loadFileAsString()); carpetas.removeEmptyStrings();
@@ -55,12 +60,13 @@ void Biblioteca::guarda()
       for (auto& s : todos) if (s->vivo) { o.writeString (s->ruta); o.writeString (s->nombre); o.writeString (s->busca); o.writeInt64 (s->peso); o.writeInt64 (s->fecha); o.writeInt64 ((juce::int64) s->huella); o.writeByte ((char) s->instr); o.writeByte ((char) s->oido); o.writeBool (s->loop); o.writeBool (s->roto); o.writeFloat ((float) s->bpm); o.writeFloat ((float) s->dur); o.writeByte ((char) s->raiz); o.writeByte ((char) s->modo); o.writeFloat (s->brillo); o.write (s->picos.data(), kPicos); o.write (s->r.data(), kRasgos * 4); } o.flush(); if (o.getStatus().failed()) return; }
     t.overwriteTargetFileWithTemporary();
 }
-void Biblioteca::aplicaTuyo (Sonido& s) { if (const auto i = tuyo.find (s.huella); i != tuyo.end() && ! s.roto) { s.fav = i->second.fav; if (i->second.instr >= 0 && i->second.instr < kInstr) { s.instr = i->second.instr; s.aMano = true; } if (i->second.loop >= 0) s.loop = i->second.loop == 1; } }
-void Biblioteca::escribeTuyo() { StringArray l; for (auto& t : tuyo) if (t.second.fav || t.second.instr >= 0 || t.second.loop >= 0) l.add (String::toHexString ((juce::int64) t.first) + " " + (t.second.fav ? "1" : "0") + " " + String (t.second.instr) + " " + String (t.second.loop)); casa.getChildFile ("tuyo.txt").replaceWithText (l.joinIntoString ("\n")); }
+static void aLoop (Sonido& s, bool q) { s.loop = q; if (q && s.bpm <= 0 && s.dur > 0.3) { double b = 240 / s.dur; while (b < 72) b *= 2; while (b > 170) b /= 2; s.bpm = std::round (b * 10) / 10; } if (! q) s.bpm = 0; }
+void Biblioteca::aplicaTuyo (Sonido& s) { if (const auto i = tuyo.find (s.huella); i != tuyo.end() && ! s.roto) { s.fav = i->second.fav; if (i->second.instr >= 0 && i->second.instr < kInstr) { s.instr = i->second.instr; s.aMano = true; } if (i->second.loop >= 0 && s.loop != (i->second.loop == 1)) aLoop (s, i->second.loop == 1); } }
+void Biblioteca::escribeTuyo() { StringArray l; for (auto& t : tuyo) if (t.second.fav || t.second.instr >= 0 || t.second.loop >= 0) l.add (String::toHexString ((juce::int64) t.first) + " " + (t.second.fav ? "1" : "0") + " " + String (t.second.instr) + " " + String (t.second.loop)); casa.getChildFile ("tuyo.txt").replaceWithText (l.isEmpty() ? String ("\n") : l.joinIntoString ("\n")); }
 void Biblioteca::ponFav (int i, bool f) { const auto h = todos[(size_t) i]->huella; tuyo[h].fav = f; for (auto& s : todos) if (s->huella == h) s->fav = f; escribeTuyo(); }
 void Biblioteca::ponInstr (int i, int q) { const auto h = todos[(size_t) i]->huella; tuyo[h].instr = q; for (auto& s : todos) if (s->huella == h) { s->instr = q; s->aMano = true; } escribeTuyo(); acomoda(); sucio = true; }
 
-void Biblioteca::ponLoop (int i, bool q) { const auto h = todos[(size_t) i]->huella; tuyo[h].loop = q; for (auto& s : todos) if (s->huella == h) { s->loop = q; if (q && s->bpm <= 0 && s->dur > 0.3) { double b = 240 / s->dur; while (b < 72) b *= 2; while (b > 170) b /= 2; s->bpm = std::round (b * 10) / 10; } if (! q) s->bpm = 0; } escribeTuyo(); acomoda(); sucio = true; }
+void Biblioteca::ponLoop (int i, bool q) { const auto h = todos[(size_t) i]->huella; tuyo[h].loop = q; for (auto& s : todos) if (s->huella == h) aLoop (*s, q); escribeTuyo(); acomoda(); sucio = true; }
 
 //==== leer carpetas ===============================================================
 static bool dentro (const String& ruta, const String& carpeta) { return ruta.startsWith (carpeta.trimCharactersAtEnd ("/\\") + File::getSeparatorString()); }

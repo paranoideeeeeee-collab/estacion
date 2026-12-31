@@ -43,7 +43,7 @@ Con los tres puntos de cada plugin puedes regresar a la versión anterior, reins
 ## Cómo está hecho
 - `familia/`: un plugin por carpeta, con su ficha, sus imágenes y su código.
 - `hub/`: el código de Firmament.
-- `sample-galaxy/`: el código de Sample Galaxy, un gestor de samples para Windows. Es un programa aparte, no un plugin.
+- `sample-galaxy/`: Sample Galaxy, un gestor de samples para Windows, con su código y sus actualizaciones. Es un programa aparte, no un plugin.
 - `descargas/`, `pantallas/`, `catalogo.json`: lo que lee Firmament. Los arma `herramientas/publicar.py`; no se editan a mano.
 - Para sumar un plugin: [AGREGAR.md](AGREGAR.md).
 
