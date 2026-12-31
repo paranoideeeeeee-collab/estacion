@@ -1,8 +1,8 @@
 {
- "version": "2.0.0",
- "archivo": "sample-galaxy-2.0.0.zip",
- "peso": 3296572,
- "sha256": "be1261ad11ecb07f73749c9b5bd1e924257ca22f4718ef15d237096e4f25fa2e",
- "motor_sha256": "f65835ae1694fd40eaf754136c39dbe9b49957af8fc1b1e9561760ac154d8a24",
- "nuevo": "Interfaz nueva, tres formas y constelaciones"
+ "version": "2.0.1",
+ "archivo": "sample-galaxy-2.0.1.zip",
+ "peso": 3297050,
+ "sha256": "1314754d88b28e8e575e17cf9f888b98624a43accc61cc6d6d94874364a7e6d6",
+ "motor_sha256": "2762fe2dc76a5de86e9ef879f4c2b4a828c30e652e2fdcccc51ce8eb3f3f4dea",
+ "nuevo": "Puntos más chicos y fáciles de picar, y la ventana chica usa toda la pantalla al buscar"
 }

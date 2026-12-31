@@ -1,4 +1,4 @@
-# Sample Galaxy 2.0.0
+# Sample Galaxy 2.0.1
 
 Gestor de samples para Windows. Lee las carpetas que elijas, reconoce el instrumento, si es loop o one shot, el tempo y el tono, y los acomoda en una galaxia donde los parecidos quedan cerca. Se arrastran al DAW. Nunca mueve ni renombra los archivos originales.
 
