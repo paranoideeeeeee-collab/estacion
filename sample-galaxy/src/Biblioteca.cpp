@@ -41,12 +41,14 @@ Biblioteca::~Biblioteca() { signalThreadShouldExit(); notify(); stopThread (8000
 void Biblioteca::respalda()                                                         // antes de abrir: una copia de tus favoritos y cambios, la de la version 1 no se toca nunca
 {
     const auto r = casa.getChildFile ("respaldo"); r.createDirectory(); for (auto* n : { "tuyo.txt", "carpetas.txt" }) { const auto o = casa.getChildFile (n); if (o.getSize() > 0) { if (const auto p = r.getChildFile (String ("version 1 - ") + n); ! p.existsAsFile()) o.copyFileTo (p); o.copyFileTo (r.getChildFile (String ("ultimo - ") + n)); } }
-    if (const auto t = casa.getChildFile ("tuyo.txt"), u = r.getChildFile ("ultimo - tuyo.txt"); ! t.existsAsFile() && u.existsAsFile()) u.copyFileTo (t);
+    if (const auto o = casa.getChildFile ("ocultos.txt"); o.getSize() > 0) o.copyFileTo (r.getChildFile ("ultimo - ocultos.txt"));
+    for (auto* n : { "tuyo.txt", "ocultos.txt" }) if (const auto t = casa.getChildFile (n), u = r.getChildFile (String ("ultimo - ") + n); ! t.existsAsFile() && u.existsAsFile()) u.copyFileTo (t);
 }
 void Biblioteca::carga()
 {
     carpetas.addLines (casa.getChildFile ("carpetas.txt").loadFileAsString()); carpetas.removeEmptyStrings();
     { juce::StringArray l; l.addLines (casa.getChildFile ("tuyo.txt").loadFileAsString()); for (auto& q : l) { const auto t = StringArray::fromTokens (q, " ", ""); if (t.size() == 4) tuyo[(uint64_t) t[0].getHexValue64()] = { t[1] == "1", t[2].getIntValue(), t[3].getIntValue() }; } }
+    { juce::StringArray l; l.addLines (casa.getChildFile ("ocultos.txt").loadFileAsString()); for (auto& q : l) if (const auto h = (uint64_t) q.trim().getHexValue64()) ocul.insert (h); }          // aparte de tuyo.txt, para que las versiones viejas lo sigan leyendo
     juce::FileInputStream f (casa.getChildFile ("indice.bin")); if (! f.openedOk()) return; juce::BufferedInputStream i (f, 1 << 16); if (i.readInt() != kFirma) return; const int n = i.readInt();
     for (int k = 0; k < n && ! i.isExhausted(); ++k)
     {
@@ -61,9 +63,14 @@ void Biblioteca::guarda()
     t.overwriteTargetFileWithTemporary();
 }
 static void aLoop (Sonido& s, bool q) { s.loop = q; if (q && s.bpm <= 0 && s.dur > 0.3) { double b = 240 / s.dur; while (b < 72) b *= 2; while (b > 170) b /= 2; s.bpm = std::round (b * 10) / 10; } if (! q) s.bpm = 0; }
-void Biblioteca::aplicaTuyo (Sonido& s) { if (const auto i = tuyo.find (s.huella); i != tuyo.end() && ! s.roto) { s.fav = i->second.fav; if (i->second.instr >= 0 && i->second.instr < kInstr) { s.instr = i->second.instr; s.aMano = true; } if (i->second.loop >= 0 && s.loop != (i->second.loop == 1)) aLoop (s, i->second.loop == 1); } }
+void Biblioteca::aplicaTuyo (Sonido& s) { s.oculto = ! s.roto && ocul.count (s.huella) > 0; if (const auto i = tuyo.find (s.huella); i != tuyo.end() && ! s.roto) { s.fav = i->second.fav; if (i->second.instr >= 0 && i->second.instr < kInstr) { s.instr = i->second.instr; s.aMano = true; } if (i->second.loop >= 0 && s.loop != (i->second.loop == 1)) aLoop (s, i->second.loop == 1); } }
 void Biblioteca::escribeTuyo() { StringArray l; for (auto& t : tuyo) if (t.second.fav || t.second.instr >= 0 || t.second.loop >= 0) l.add (String::toHexString ((juce::int64) t.first) + " " + (t.second.fav ? "1" : "0") + " " + String (t.second.instr) + " " + String (t.second.loop)); casa.getChildFile ("tuyo.txt").replaceWithText (l.isEmpty() ? String ("\n") : l.joinIntoString ("\n")); }
 void Biblioteca::ponFav (int i, bool f) { const auto h = todos[(size_t) i]->huella; tuyo[h].fav = f; for (auto& s : todos) if (s->huella == h) s->fav = f; escribeTuyo(); }
+void Biblioteca::ponOculto (const std::vector<uint64_t>& v, bool o)                     // por huella: tambien se ocultan sus copias
+{
+    for (auto h : v) { if (o) ocul.insert (h); else ocul.erase (h); } for (auto& s : todos) s->oculto = ! s->roto && ocul.count (s->huella) > 0; StringArray l; for (auto h : ocul) l.add (String::toHexString ((juce::int64) h)); casa.getChildFile ("ocultos.txt").replaceWithText (l.isEmpty() ? String ("\n") : l.joinIntoString ("\n"));
+}
+int Biblioteca::ocultos() const { int n = 0; for (auto& s : todos) n += s->vivo && s->oculto; return n; }
 void Biblioteca::ponInstr (int i, int q) { const auto h = todos[(size_t) i]->huella; tuyo[h].instr = q; for (auto& s : todos) if (s->huella == h) { s->instr = q; s->aMano = true; } escribeTuyo(); acomoda(); sucio = true; }
 
 void Biblioteca::ponLoop (int i, bool q) { const auto h = todos[(size_t) i]->huella; tuyo[h].loop = q; for (auto& s : todos) if (s->huella == h) aLoop (*s, q); escribeTuyo(); acomoda(); sucio = true; }
@@ -132,7 +139,7 @@ std::vector<int> Biblioteca::filtra (const Filtro& f) const
     }
     std::vector<int> r; for (int i = 0; i < (int) todos.size(); ++i)
     {
-        const auto& s = *todos[(size_t) i]; if (! s.vivo || s.roto || (f.sinRepetir && s.repetido) || (f.tipo == 1 && s.loop) || (f.tipo == 2 && ! s.loop) || (f.instr >= 0 && s.instr != f.instr) || (f.fav && ! s.fav) || (f.raiz >= 0 && ! vaCon (s.raiz, s.modo, f.raiz, f.modo)) || (f.b1 > 0 && ! (s.bpm >= f.b0 - 0.5 && s.bpm <= f.b1 + 0.5))) continue;
+        const auto& s = *todos[(size_t) i]; if (! s.vivo || s.roto || s.oculto != f.ocultos || (f.sinRepetir && s.repetido) || (f.tipo == 1 && s.loop) || (f.tipo == 2 && ! s.loop) || (f.instr >= 0 && s.instr != f.instr) || (f.fav && ! s.fav) || (f.raiz >= 0 && ! vaCon (s.raiz, s.modo, f.raiz, f.modo)) || (f.b1 > 0 && ! (s.bpm >= f.b0 - 0.5 && s.bpm <= f.b1 + 0.5))) continue;
         bool ok = true; for (auto& p : ps) { switch (p.t) { case 0: ok = s.busca.contains (p.s); break; case 1: ok = s.instr == p.a || s.nombre.containsIgnoreCase (p.s); break; case 2: ok = s.loop; break; case 9: ok = ! s.loop; break; case 3: ok = s.claro < 0.4f; break; case 4: ok = s.claro > 0.6f; break; case 5: ok = s.dur < 0.5; break; case 6: ok = s.dur > 1.5; break; case 7: ok = vaCon (s.raiz, s.modo, p.a, p.b); break; case 8: ok = (s.bpm > 0 && std::abs (s.bpm - p.a) <= 4) || (s.bpm == 0 && s.busca.contains (p.s)); break; default: break; } if (! ok) break; } if (ok) r.push_back (i);
     }
     return r;

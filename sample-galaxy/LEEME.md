@@ -1,4 +1,4 @@
-# Sample Galaxy 2.1.0
+# Sample Galaxy 2.2.0
 
 Gestor de samples para Windows. Lee las carpetas que elijas, reconoce el instrumento, si es loop o one shot, el tempo y el tono, y los acomoda en una galaxia donde los parecidos quedan cerca. Se arrastran al DAW. Nunca mueve ni renombra los archivos originales.
 
@@ -11,7 +11,7 @@ Aquí están el código y las actualizaciones, sin el instalador.
 ## Actualizar
 El programa lee `actualizacion/version.json` al abrir y cada seis horas. Si hay versión nueva baja el zip, revisa su SHA-256 y ofrece reiniciar. Para sacar una:
 1. Sube el número en `CMakeLists.txt` y compila `lanzador` con `mingw.cmake`.
-2. `python3 lanzador/actualizacion.py build/galaxia.dll 2.1.0 "qué cambió" actualizacion`
+2. `python3 lanzador/actualizacion.py build/galaxia.dll 2.2.0 "qué cambió" actualizacion`
 3. Un solo commit con el código y la carpeta `actualizacion`. Ningún `.exe` va aquí.
 
 ## Compilar
@@ -33,6 +33,6 @@ En Linux, sin el `mingw.cmake`, se usa `ninja -C build SampleGalaxy`. Con `-DGAL
 - `src/Captura.cpp`: graba lo que suena en la compu (WASAPI loopback) o el micro. `src/Grabador.cpp`: la pantalla de grabar. `src/Recorte.cpp`: encuentra golpes, tempo y la vuelta exacta del loop; `prueba/recorta.cpp` la mide y `prueba/oye.cpp` prueba la captura sola y `prueba/graba.cpp` la grabadora completa, las dos en Windows.
 - `src/Tono.h`: cambia la nota. `src/Reproductor.h`: lo que suena.
 
-Las grabaciones van a `Grabaciones`, dentro de la carpeta de datos, y el desinstalador no las borra. Los favoritos y cambios viven en `%LOCALAPPDATA%\Firmament\Sample Galaxy`. No cambiar esa carpeta ni el formato de `tuyo.txt`.
+Las grabaciones van a `Grabaciones`, dentro de la carpeta de datos, y el desinstalador no las borra. Los favoritos y cambios viven en `%LOCALAPPDATA%\Firmament\Sample Galaxy`. Los ocultos van aparte, en `ocultos.txt`, una huella por renglón; nunca se toca el archivo del sample. No cambiar esa carpeta ni el formato de `tuyo.txt`.
 
 Licencia GPLv3, porque usa la versión abierta de JUCE 7. Letra: DM Sans (OFL).

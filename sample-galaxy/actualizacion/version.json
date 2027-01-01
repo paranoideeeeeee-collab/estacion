@@ -1,8 +1,8 @@
 {
- "version": "2.1.0",
- "archivo": "sample-galaxy-2.1.0.zip",
- "peso": 3355703,
- "sha256": "ce39742e9c368c56bad10f2c434680dd26f5111d6248b43684476b32f00ed66a",
- "motor_sha256": "0e94e532c6a812bb0d1c9ad37967d30782dac3004ae27c40953f2d0fbce2ba55",
- "nuevo": "Graba lo que suena en tu compu o el micro. Lo recorta solo, como loop o one shot."
+ "version": "2.2.0",
+ "archivo": "sample-galaxy-2.2.0.zip",
+ "peso": 3362230,
+ "sha256": "15e8607cbb1dd920335889df2cf9795afff916a2cb1dc03b3cc6d2fc70386205",
+ "motor_sha256": "4732ada2a864dede1e3e4b1aa992e73af2b4864a6e558f64f501465105fa7679",
+ "nuevo": "Oculta los samples que no quieras ver, y míralos aparte cuando quieras."
 }

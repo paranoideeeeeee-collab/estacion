@@ -10,7 +10,9 @@ public:
     explicit Mapa (Biblioteca& b, Letra& l) : bib (b), le (l) { setOpaque (true); }
     void pon (const std::vector<int>& visibles, int foco, const String& titulo); void elige (int i, bool onda); void entrada(); bool cuadro (float dt, float nivel, bool suena);          // cuadro: true si hay que repintar
     void paint (juce::Graphics&) override; void resized() override { reparte (false); } PF donde (int i) const; PF centro (int grupo) const { return { gr[(size_t) grupo].x.x, gr[(size_t) grupo].y.x }; } bool quieto() const { return ! moviendo; }
-    std::function<void (int)> onToca, onMira, onMenu, onFoco; std::function<void()> onAtras; int sel = -1, mira = -1; bool chica = false, soltando = false; bool descansa = false; float reposo() const { return rep; } int forma = 0; void ponForma (int k) { forma = k; reparte (true); }          // 0 galaxia, 1 bocinas, 2 pistas
+    std::function<void (int)> onToca, onMira, onMenu, onFoco; std::function<void()> onAtras; juce::Rectangle<float> globo;          // donde esta el nombre del punto que tocas
+    int sel = -1, mira = -1; bool chica = false, soltando = false, aparte = false;          // aparte: viendo los ocultos, se regresa con la flecha
+    bool descansa = false; float reposo() const { return rep; } int forma = 0; void ponForma (int k) { forma = k; reparte (true); }          // 0 galaxia, 1 bocinas, 2 pistas
     float bajo = 84;             // bajo: lo que tapa la barra
     void mouseDown (const juce::MouseEvent&) override; void mouseDrag (const juce::MouseEvent&) override; void mouseUp (const juce::MouseEvent&) override { baja = false; } void mouseMove (const juce::MouseEvent&) override; void mouseExit (const juce::MouseEvent&) override; void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails&) override; void mouseDoubleClick (const juce::MouseEvent&) override;
 private:
