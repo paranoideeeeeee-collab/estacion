@@ -31,11 +31,13 @@ public:
     bool paso (float dt) { bool mueve = false; for (size_t i = 0; i < luz.size(); ++i) { const float a = luz[i]; luz[i] = hacia (a, meta[i], dt, 9 + 14 * azar ((uint32_t) i, 3)); if (std::abs (luz[i] - meta[i]) < 0.01f) luz[i] = meta[i]; mueve |= luz[i] != a; } return mueve; }
     float ancho (float paso_) const { return (float) (columnas() - 1) * paso_ + paso_ * 0.8f; } int columnas() const { return std::max (1, n * 6 - 1); } const String& dice() const { return texto; }
     void pinta (juce::Graphics& g, float x, float y, float p, Colour c, float apagado = 0.0f) const { const int m = columnas(); for (int j = 0; j < 7; ++j) for (int i = 0; i < m; ++i) { const float l = luz.empty() ? 0 : luz[(size_t) (j * m + i)]; const bool hueco = i % 6 == 5; if (l < 0.02f && (apagado <= 0 || hueco)) continue; const float d = p * (0.34f + 0.50f * l), cx = x + (float) i * p + p * 0.4f, cy = y + (float) j * p + p * 0.4f; g.setColour (c.withMultipliedAlpha (hueco ? l : apagado + (1 - apagado) * l)); g.fillRoundedRectangle (cx - d / 2, cy - d / 2, d, d, d * 0.28f); } }
+    static void escribe (juce::Graphics&, const String&, float x, float y, float paso, Colour); static float mide (const String& t, float p) { return (float) (t.length() * 6 - 1) * p; }          // de una vez, sin animar
 private:
     static const uint8_t* letra (juce::juce_wchar);
     String texto; int n = 0; std::vector<float> luz, meta;
 };
 
+void puntitos (juce::Graphics&, const char* dibujo, PF centro, float paso, Colour, float tam = 0.84f);          // un icono hecho de puntos: renglones separados por espacio
 void letrero (juce::Graphics&, const juce::Font&, Colour, const String&, RF, J = J::centred);
 void borde (juce::Graphics&, RF, Colour, float rad, float w = 1);
 void sombra (juce::Graphics&, RF, float rad, float alto, float fuerza);                 // suave, como pieza apoyada en la mesa

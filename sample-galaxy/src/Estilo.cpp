@@ -19,11 +19,17 @@ void relieve (juce::Graphics& g, RF r, float rad, float ap)
 void traza (juce::Graphics& g, const char* svg, RF r, Colour c, float w, float lleno) { auto p = juce::Drawable::parseSVGPath (svg); const float k = r.getWidth() / 16; const auto t = juce::AffineTransform::scale (k).translated (r.getX(), r.getY()); g.setColour (c); if (lleno > 0.01f) { g.setColour (c.withMultipliedAlpha (lleno)); g.fillPath (p, t); g.setColour (c); } g.strokePath (p, juce::PathStrokeType (w, juce::PathStrokeType::curved, juce::PathStrokeType::rounded), t); }
 const char* const kCorazon = "M8 13.5C3.5 10.5 2 8.3 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 2.3-1.5 4.5-6 7.5z";
 
+void puntitos (juce::Graphics& g, const char* d, PF c, float p, Colour col, float tam)
+{
+    int w = 0, h = 1, x = 0; for (const char* q = d; *q; ++q) { if (*q == ' ') { ++h; x = 0; } else w = std::max (w, ++x); } const float x0 = c.x - (float) w * p / 2, y0 = c.y - (float) h * p / 2, t = p * tam; int i = 0, j = 0; g.setColour (col); for (const char* q = d; *q; ++q) { if (*q == ' ') { ++j; i = 0; continue; } if (*q == '#') g.fillRoundedRectangle (x0 + ((float) i + 0.5f) * p - t / 2, y0 + ((float) j + 0.5f) * p - t / 2, t, t, t * 0.28f); ++i; }
+}
+void Matriz::escribe (juce::Graphics& g, const String& s, float x, float y, float p, Colour c) { g.setColour (c); const float t = p * 0.84f; for (int k = 0; k < s.length(); ++k) { const auto* d = letra (s[k]); for (int j = 0; j < 7; ++j) for (int i = 0; i < 5; ++i) if (d[j] >> (4 - i) & 1) g.fillRoundedRectangle (x + (float) (k * 6 + i) * p, y + (float) j * p, t, t, t * 0.28f); } }
+
 const uint8_t* Matriz::letra (juce::juce_wchar c)                                    // 5 x 7
 {
     static const uint8_t nada[7] = {}, num[10][7] = { { 14, 17, 17, 17, 17, 17, 14 }, { 4, 12, 4, 4, 4, 4, 14 }, { 14, 17, 1, 6, 8, 16, 31 }, { 30, 1, 1, 14, 1, 1, 30 }, { 2, 6, 10, 18, 31, 2, 2 }, { 31, 16, 30, 1, 1, 17, 14 }, { 14, 16, 16, 30, 17, 17, 14 }, { 31, 1, 2, 4, 4, 4, 4 }, { 14, 17, 17, 14, 17, 17, 14 }, { 14, 17, 17, 15, 1, 1, 14 } },
         abc[26][7] = { { 14, 17, 17, 31, 17, 17, 17 }, { 30, 17, 17, 30, 17, 17, 30 }, { 14, 17, 16, 16, 16, 17, 14 }, { 30, 17, 17, 17, 17, 17, 30 }, { 31, 16, 16, 30, 16, 16, 31 }, { 31, 16, 16, 30, 16, 16, 16 }, { 14, 17, 16, 23, 17, 17, 14 }, { 17, 17, 17, 31, 17, 17, 17 }, { 14, 4, 4, 4, 4, 4, 14 }, { 1, 1, 1, 1, 1, 17, 14 }, { 17, 18, 20, 24, 20, 18, 17 }, { 16, 16, 16, 16, 16, 16, 31 }, { 17, 27, 21, 21, 17, 17, 17 }, { 17, 25, 21, 21, 19, 17, 17 }, { 14, 17, 17, 17, 17, 17, 14 }, { 30, 17, 17, 30, 16, 16, 16 }, { 14, 17, 17, 17, 21, 18, 13 }, { 30, 17, 17, 30, 20, 18, 17 }, { 15, 16, 16, 14, 1, 1, 30 }, { 31, 4, 4, 4, 4, 4, 4 }, { 17, 17, 17, 17, 17, 17, 14 }, { 17, 17, 17, 17, 17, 10, 4 }, { 17, 17, 17, 21, 21, 27, 17 }, { 17, 17, 10, 4, 10, 17, 17 }, { 17, 17, 10, 4, 4, 4, 4 }, { 31, 1, 2, 4, 8, 16, 31 } },
-        sos[7] = { 0, 10, 31, 10, 31, 10, 0 }, eme[7] = { 0, 0, 26, 21, 21, 21, 21 }, punto[7] = { 0, 0, 0, 0, 0, 0, 4 }, raya[7] = { 0, 0, 0, 14, 0, 0, 0 }, ka[7] = { 16, 16, 18, 20, 24, 20, 18 }, coma[7] = { 0, 0, 0, 0, 0, 4, 8 };
-    if (c >= '0' && c <= '9') return num[c - '0']; if (c >= 'A' && c <= 'Z') return abc[c - 'A']; return c == '#' ? sos : c == 'm' ? eme : c == '.' ? punto : c == ',' ? coma : c == '-' ? raya : c == 'k' ? ka : nada;
+        sos[7] = { 0, 10, 31, 10, 31, 10, 0 }, eme[7] = { 0, 0, 26, 21, 21, 21, 21 }, punto[7] = { 0, 0, 0, 0, 0, 0, 4 }, raya[7] = { 0, 0, 0, 14, 0, 0, 0 }, ka[7] = { 16, 16, 18, 20, 24, 20, 18 }, coma[7] = { 0, 0, 0, 0, 0, 4, 8 }, dos[7] = { 0, 0, 4, 0, 4, 0, 0 }, diag[7] = { 1, 1, 2, 4, 8, 16, 16 };
+    if (c >= '0' && c <= '9') return num[c - '0']; if (c >= 'A' && c <= 'Z') return abc[c - 'A']; return c == '#' ? sos : c == 'm' ? eme : c == '.' ? punto : c == ',' ? coma : c == '-' ? raya : c == 'k' ? ka : c == ':' ? dos : c == '/' ? diag : nada;
 }
 }

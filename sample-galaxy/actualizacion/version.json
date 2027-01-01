@@ -1,8 +1,8 @@
 {
- "version": "2.0.1",
- "archivo": "sample-galaxy-2.0.1.zip",
- "peso": 3297050,
- "sha256": "1314754d88b28e8e575e17cf9f888b98624a43accc61cc6d6d94874364a7e6d6",
- "motor_sha256": "2762fe2dc76a5de86e9ef879f4c2b4a828c30e652e2fdcccc51ce8eb3f3f4dea",
- "nuevo": "Puntos más chicos y fáciles de picar, y la ventana chica usa toda la pantalla al buscar"
+ "version": "2.1.0",
+ "archivo": "sample-galaxy-2.1.0.zip",
+ "peso": 3355703,
+ "sha256": "ce39742e9c368c56bad10f2c434680dd26f5111d6248b43684476b32f00ed66a",
+ "motor_sha256": "0e94e532c6a812bb0d1c9ad37967d30782dac3004ae27c40953f2d0fbce2ba55",
+ "nuevo": "Graba lo que suena en tu compu o el micro. Lo recorta solo, como loop o one shot."
 }

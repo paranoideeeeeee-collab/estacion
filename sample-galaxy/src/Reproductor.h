@@ -14,7 +14,8 @@ public:
     explicit Reproductor (juce::AudioFormatManager& m) : juce::Thread ("Sonido"), formatos (m) { startThread(); }
     ~Reproductor() override { aparatos.removeAudioCallback (this); aparatos.closeAudioDevice(); signalThreadShouldExit(); notify(); stopThread (6000); }
     void abre (const juce::XmlElement* x) { aparatos.initialise (0, 2, x, true); aparatos.addAudioCallback (this); }
-    void toca (const juce::String& ruta, bool loop, int semis, double desde = 0) { { const std::lock_guard<std::mutex> l (c); pide = { ruta, loop, semis, desde, true }; hay = true; } sonara = true; notify(); }
+    void toca (const juce::String& ruta, bool loop, int semis, double desde = 0) { { const std::lock_guard<std::mutex> l (c); pide = { ruta, loop, semis, desde, true, {} }; hay = true; } sonara = true; notify(); }
+    void tocaToma (std::shared_ptr<const Toma> t, double desde = 0) { if (! t || t->b.getNumSamples() < 1) return; { const std::lock_guard<std::mutex> l (c); pide = { t->ruta, t->loop, 0, desde, true, t }; hay = true; } sonara = true; notify(); }          // algo que todavia no es un archivo
     void para() { sonara = false; { const std::lock_guard<std::mutex> l (c); hay = false; } ++corte; } 
     bool suena() const { return sonara.load(); } float nivel() { return pico.exchange (0); } double lugar() const { return pos.load(); }          // 0 a 1
     std::shared_ptr<const Toma> actual() const { const std::lock_guard<std::mutex> l (c); return lista; }
@@ -41,10 +42,10 @@ public:
         if (fin) { sonara = false; pos = 0; } for (int c_ = 0; c_ < std::min (no, 2); ++c_) if (out[c_]) for (int i = 0; i < n; ++i) { const float a = std::abs (out[c_][i]); if (a > 0.95f) out[c_][i] = std::copysign (0.95f + 0.05f * std::tanh ((a - 0.95f) / 0.05f), out[c_][i]); } float p = pico.load(); while (mx > p && ! pico.compare_exchange_weak (p, mx)) {}
     }
 private:
-    struct Pide { juce::String ruta; bool loop = false; int semis = 0; double desde = 0; bool si = false; }; struct Voz { std::shared_ptr<const Toma> t; double p = 0; float g = 0; bool fin = false; };
+    struct Pide { juce::String ruta; bool loop = false; int semis = 0; double desde = 0; bool si = false; std::shared_ptr<const Toma> directa; }; struct Voz { std::shared_ptr<const Toma> t; double p = 0; float g = 0; bool fin = false; };
     void run() override
     {
-        while (! threadShouldExit()) { Pide q; int k; { const std::lock_guard<std::mutex> l (c); if (hay) { q = pide; hay = false; } k = corte.load(); } if (! q.si) { wait (-1); continue; } auto t = dame (q.ruta, q.loop, q.semis); { const std::lock_guard<std::mutex> l (c); if (hay) continue; if (t) lista = t; } if (! t) { sonara = false; if (onListo) onListo(); continue; } { std::shared_ptr<const Toma> basura; { const juce::SpinLock::ScopedLockType l (cambio); basura = std::move (nueva); nueva = t; nuevaPos = q.desde * t->b.getNumSamples(); nuevoCorte = k; vieja = nullptr; } } if (corte.load() == k) sonara = true; if (onListo) onListo(); }
+        while (! threadShouldExit()) { Pide q; int k; { const std::lock_guard<std::mutex> l (c); if (hay) { q = pide; hay = false; } k = corte.load(); } if (! q.si) { wait (-1); continue; } auto t = q.directa ? q.directa : dame (q.ruta, q.loop, q.semis); { const std::lock_guard<std::mutex> l (c); if (hay) continue; if (t) lista = t; } if (! t) { sonara = false; if (onListo) onListo(); continue; } { std::shared_ptr<const Toma> basura; { const juce::SpinLock::ScopedLockType l (cambio); basura = std::move (nueva); nueva = t; nuevaPos = q.desde * t->b.getNumSamples(); nuevoCorte = k; vieja = nullptr; } } if (corte.load() == k) sonara = true; if (onListo) onListo(); }
     }
     juce::AudioFormatManager& formatos; mutable std::mutex c; Pide pide; bool hay = false; std::shared_ptr<const Toma> lista; std::list<std::shared_ptr<const Toma>> memoria; juce::SpinLock cambio; std::shared_ptr<const Toma> nueva, vieja; double nuevaPos = 0; int nuevoCorte = 0, corteVisto = 0; Voz v[2]; std::atomic<int> corte { 0 }; std::atomic<bool> sonara { false }; std::atomic<float> pico { 0 }; std::atomic<double> pos { 0 }; double salida = 48000;
 };
